@@ -38,7 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
+    'apps.main.apps.MainConfig',
+    'apps.introduction.apps.IntroductionConfig',
+    'apps.about_us.apps.AboutUsConfig'
 ]
 
 MIDDLEWARE = [
@@ -83,7 +85,7 @@ DATABASES = {
         'ENGINE': 'mysql.connector.django', 
         'NAME': 'db_ferdowsgarden',
         'USER': 'root',
-        'PASSWORD': '',
+        'PASSWORD': '123456',
         'HOST': 'localhost',   
         'PORT': '3306',
     }
