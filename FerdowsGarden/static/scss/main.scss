@@ -1,0 +1,19 @@
+// Main Stylesheet (Bagh-e Ferdows)
+// This file only loads the other files (no styles are written here)
+
+// Base
+@use "base/variables";
+@use "base/reset";
+@use "base/typography";
+// End Base
+
+// Components
+@use "components/header";
+@use "components/buttons";
+@use "components/cards";
+@use "components/footer";
+// End Components
+
+// Pages
+@use "pages/home";
+// End Pages

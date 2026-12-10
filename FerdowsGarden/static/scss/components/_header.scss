@@ -1,0 +1,371 @@
+@use "../base/variables";
+
+// Header Variables
+$header-link-color: variables.$color-ivory-muted;
+$header-link-active: variables.$color-ivory;
+// End Header Variables
+
+// Skip Link (.skip-link)
+.skip-link {
+  position: absolute;
+  top: -100px;
+  right: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  background-color: variables.$color-gold;
+  color: variables.$color-cypress;
+  font-weight: 700;
+  border-radius: 0 0 variables.$radius-sm variables.$radius-sm;
+  transition: top 0.2s ease;
+
+  &:focus {
+    top: 0;
+  }
+}
+// End Skip Link (.skip-link)
+
+// Shared Navigation Link Style (%nav-link)
+%nav-link {
+  color: $header-link-color;
+  font-size: variables.fs("normal");
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $header-link-active;
+  }
+}
+// End Shared Navigation Link Style (%nav-link)
+
+// Header (.header)
+.header {
+  position: relative;
+  z-index: 2;
+  padding: 18px 0;
+
+  // Navbar (.navbar)
+  .navbar {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    // Mobile Menu Checkbox (.nav-toggle) - always hidden, only used by CSS
+    .nav-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    // End Mobile Menu Checkbox (.nav-toggle)
+
+    // Burger Button (.nav-burger) - visible only on small screens
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      cursor: pointer;
+
+      .nav-burger-line {
+        display: block;
+        height: 2px;
+        background-color: variables.$color-ivory;
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+    }
+
+    .nav-toggle:focus-visible ~ .nav-burger {
+      outline: 3px solid variables.$color-gold;
+      outline-offset: 2px;
+    }
+
+    // Burger turns into an X when the menu is open
+    .nav-toggle:checked ~ .nav-burger {
+      .nav-burger-line:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .nav-burger-line:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-burger-line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+    }
+    // End Burger turns into an X when the menu is open
+    // End Burger Button (.nav-burger) - visible only on small screens
+  }
+  // End Navbar (.navbar)
+
+  // Logo (.logo)
+  .logo {
+    flex-shrink: 0;
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: variables.$color-ivory;
+
+      &::before {
+        @include variables.diamond(10px);
+      }
+    }
+  }
+  // End Logo (.logo)
+
+  // Navigation Menu (.menu)
+  .menu {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    // Main Links (.menu-list)
+    .menu-list {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+
+      .menu-item {
+        .menu-link {
+          @extend %nav-link;
+
+          &--active {
+            color: $header-link-active;
+            border-bottom-color: variables.$color-gold;
+          }
+        }
+      }
+    }
+    // End Main Links (.menu-list)
+
+    // Account Links (.account-list)
+    .account-list {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+
+      .account-item {
+        .account-link {
+          @extend %nav-link;
+
+          &--active {
+            color: $header-link-active;
+            border-bottom-color: variables.$color-gold;
+          }
+        }
+
+        .signup-btn {
+          @include variables.button-style(
+            $bg: variables.$color-gold,
+            $style: "outline",
+            $hover-color: variables.$color-cypress
+          );
+          font-weight: 500;
+          padding: 7px 22px;
+
+          &[aria-current="page"] {
+            background-color: variables.$color-gold;
+            color: variables.$color-cypress;
+          }
+        }
+      }
+    }
+    // End Account Links (.account-list)
+  }
+  // End Navigation Menu (.menu)
+
+  // Plain Header Version (.header--plain): used on inner pages (no image behind it)
+  &--plain {
+    background-color: variables.$color-ivory;
+    border-bottom: 1px solid variables.$color-border;
+    box-shadow: variables.$shadow-soft;
+
+    .navbar {
+      .nav-burger {
+        .nav-burger-line {
+          background-color: variables.$color-cypress;
+        }
+      }
+    }
+
+    .logo {
+      .logo-link {
+        color: variables.$color-cypress;
+      }
+    }
+
+    .menu {
+      .menu-list {
+        .menu-item {
+          .menu-link {
+            color: variables.$color-cypress;
+
+            &:hover {
+              color: variables.$color-turquoise;
+            }
+
+            &--active {
+              color: variables.$color-turquoise;
+              border-bottom-color: variables.$color-gold;
+            }
+          }
+        }
+      }
+
+      .account-list {
+        .account-item {
+          .account-link {
+            color: variables.$color-cypress;
+
+            &:hover {
+              color: variables.$color-turquoise;
+            }
+
+            &--active {
+              color: variables.$color-turquoise;
+              border-bottom-color: variables.$color-gold;
+            }
+          }
+
+          .signup-btn {
+            @include variables.button-style(
+              variables.$color-turquoise,
+              variables.$color-turquoise-hover
+            );
+
+            &[aria-current="page"] {
+              background-color: variables.$color-turquoise-hover;
+              border-color: variables.$color-turquoise-hover;
+              color: variables.$color-ivory;
+            }
+          }
+        }
+      }
+    }
+  }
+  // End Plain Header Version (.header--plain)
+}
+// End Header (.header)
+
+// Responsive Breakpoints
+// Below 1200px
+@media (max-width: variables.$bp-xl) {
+  .header {
+    .navbar {
+      gap: 24px;
+    }
+
+    .menu {
+      .menu-list {
+        gap: 20px;
+      }
+
+      .account-list {
+        gap: 16px;
+      }
+    }
+  }
+}
+// End Below 1200px
+
+// Below 1024px (menu turns into a burger menu)
+@media (max-width: variables.$bp-lg) {
+  .header {
+    .navbar {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0;
+
+      .nav-burger {
+        display: flex;
+      }
+
+      // Open state of the menu (checkbox is checked)
+      .nav-toggle:checked ~ .menu {
+        display: flex;
+      }
+      // End Open state of the menu (checkbox is checked)
+    }
+
+    .menu {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+      margin-top: 16px;
+      padding: 22px;
+      background-color: variables.$color-cypress;
+      border-radius: variables.$radius-md;
+
+      .menu-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        .menu-item {
+          .menu-link {
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid variables.$color-line-light;
+
+            &--active {
+              border-bottom-color: variables.$color-gold;
+            }
+          }
+        }
+      }
+
+      .account-list {
+        justify-content: flex-start;
+        padding-top: 6px;
+      }
+    }
+
+    &--plain {
+      .menu {
+        background-color: variables.$color-sand;
+
+        .menu-list {
+          .menu-item {
+            .menu-link {
+              border-bottom-color: variables.$color-border;
+
+              &--active {
+                border-bottom-color: variables.$color-gold;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+// End Below 1024px (menu turns into a burger menu)
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .header {
+    .logo {
+      .logo-link {
+        font-size: 1.3rem;
+      }
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

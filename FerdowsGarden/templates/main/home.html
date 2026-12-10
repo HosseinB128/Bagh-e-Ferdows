@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    باغ فردوس | روایتگر
+    زیبایی، تاریخ و هنر
+{% endblock title %} 
+
+{% block meta_description %}
+    باغ فردوس؛ مجموعه‌ای فرهنگی، تاریخی و هنری در تهران. با باغ، موزه سینما و برنامه بازدید آشنا شوید.
+{% endblock meta_description %}
+{# Header block is overridden here: on the home page the header sits on top of the hero image #}
+{% block header %}
+<!-- Top Section (Header & Hero) -->
+<div class="top-section">
+  <!-- Background Image -->
+  <div class="bg-image">
+    <img
+      src="{% static 'images/hero_bagh_ferdows.jpg' %}"
+      alt="نمای عمارت و محوطه باغ فردوس"
+      class="bg-img"
+    />
+  </div>
+  <!-- End Background Image -->
+
+  <!-- Header -->
+  {% include "partials/_header.html" %}
+  <!-- End Header -->
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">باغ فردوس</h1>
+      <p class="hero-subtitle">روایتگر زیبایی، تاریخ و هنر</p>
+      <div class="hero-action">
+        <a href="#" class="hero-btn">معرفی باغ</a>
+        <a href="#visit" class="hero-btn hero-btn--outline">برنامه بازدید</a>
+      </div>
+    </div>
+  </div>
+  <!-- End Hero Section -->
+</div>
+<!-- End Top Section (Header & Hero) -->
+{% endblock header %} {% block content %}
+<!-- Introduction Section -->
+<section class="intro-section" id="intro">
+  <div class="container-section">
+    <div class="intro-grid">
+      <!-- Intro Image -->
+      <div class="intro-media">
+        <img
+          src="{% static 'images/bagh_ferdows_introduction_maintemplate.jpg' %}"
+          alt="عمارت باغ فردوس در میان درختان"
+          class="intro-img"
+          loading="lazy"
+        />
+      </div>
+      <!-- End Intro Image -->
+
+      <!-- Intro Content -->
+      <div class="intro-content">
+        <h2 class="intro-title">باغ فردوس؛ خانه‌ای برای تاریخ و هنر</h2>
+        <p class="intro-text">
+          باغ فردوس مجموعه‌ای فرهنگی در تهران است که معماری تاریخی، فضای سبز و
+          هنر را در یک مسیر بازدید کنار هم می‌آورد. اینجا می‌شود قدم زد، دید،
+          آموخت و خاطره ساخت.
+        </p>
+        <a href="#" class="intro-btn">بیشتر بدانید</a>
+      </div>
+      <!-- End Intro Content -->
+    </div>
+  </div>
+</section>
+<!-- End Introduction Section -->
+
+<!-- Featured Cards Section -->
+<section class="features-section" id="features">
+  <div class="container-section">
+    {% include "partials/_section_heading.html" with title="کشف باغ" subtitle="سه راه برای شروع آشنایی با باغ فردوس" %}
+
+    <!-- Features Grid -->
+    <div class="features-grid">
+    {% include "partials/_feature_card.html" with image="images/article_history.jpg" alt="نمایی قدیمی از باغ" title="تاریخچه باغ" text="سفری کوتاه به گذشته‌ی باغ فردوس و روایت روزگارانی که این مجموعه را ساخته‌اند." url_name="#" anchor="#history" %}
+    {% include "partials/_feature_card.html" with image="images/article_garden_sections.jpg" alt="محوطه و عمارت باغ" title="بخش‌های دیدنی" text="از عمارت و محوطه تا گوشه‌های کمتر دیده‌شده‌ی باغ؛ مسیر بازدید را از اینجا بشناسید." url_name="#" anchor="#sections" %}
+    {% include "partials/_feature_card.html" with image="images/article_cinema_museum.jpg" alt="فضای داخلی موزه سینما" title="موزه سینما" text="با فضای فرهنگی و هنری موزه سینما و بخشی از تاریخ تصویر در ایران آشنا شوید." url_name="#" anchor="#cinema-museum" %}
+    </div>
+    <!-- End Features Grid -->
+  </div>
+</section>
+<!-- End Featured Cards Section -->
+
+<!-- Visit Information Section -->
+<section class="visit-section" id="visit">
+  <div class="container-section">
+    {% include "partials/_section_heading.html" with title="اطلاعات بازدید" subtitle="هر آنچه پیش از سفر به باغ باید بدانید" light=True %}
+    {# Sample data: replace with the official information before final delivery #}
+    <!-- Visit Grid -->
+    <div class="visit-grid">
+      <!-- Visit Item 1 -->
+      <div class="visit-item">
+        <h3 class="visit-item-title">ساعات بازدید</h3>
+        <p class="visit-item-text">هر روز، از ساعت ۹ تا ۱۷</p>
+      </div>
+      <!-- End Visit Item 1 -->
+
+      <!-- Visit Item 2 -->
+      <div class="visit-item">
+        <h3 class="visit-item-title">روزهای بازدید</h3>
+        <p class="visit-item-text">شنبه تا پنجشنبه</p>
+      </div>
+      <!-- End Visit Item 2 -->
+
+      <!-- Visit Item 3 -->
+      <div class="visit-item">
+        <h3 class="visit-item-title">قیمت بلیت</h3>
+        <p class="visit-item-text">۵۰٬۰۰۰ تومان</p>
+      </div>
+      <!-- End Visit Item 3 -->
+
+      <!-- Visit Item 4 -->
+      <div class="visit-item">
+        <h3 class="visit-item-title">موقعیت مکانی</h3>
+        <p class="visit-item-text">تهران، نشانی نمونه، پلاک ۱</p>
+      </div>
+      <!-- End Visit Item 4 -->
+    </div>
+    <!-- End Visit Grid -->
+
+    <!-- Visit Action -->
+    <div class="visit-action">
+      <a href="#" class="visit-link">اطلاعات کامل بازدید</a>
+    </div>
+    <!-- End Visit Action -->
+  </div>
+</section>
+<!-- End Visit Information Section -->
+{% endblock content %}

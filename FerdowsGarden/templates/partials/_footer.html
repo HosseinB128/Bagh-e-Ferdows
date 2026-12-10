@@ -1,0 +1,86 @@
+{% load static %}
+<footer class="footer">
+  <div class="container-footer">
+    <div class="footer-grid">
+      <!-- Footer Quick Links -->
+      <nav class="footer-col" aria-label="دسترسی سریع">
+        <h2 class="footer-title">دسترسی سریع</h2>
+        <ul class="footer-list">
+          <li class="footer-item">
+            <a href="#" class="footer-link">صفحه اصلی</a>
+          </li>
+          <li class="footer-item">
+            <a href="#" class="footer-link">معرفی باغ</a>
+          </li>
+          <li class="footer-item">
+            <a href="#" class="footer-link">گالری</a>
+          </li>
+          <li class="footer-item">
+            <a href="#" class="footer-link">خاطرات بازدید</a>
+          </li>
+          <li class="footer-item">
+            <a href="#" class="footer-link">آموزش و پژوهش</a>
+          </li>
+          <li class="footer-item">
+            <a href="#" class="footer-link">تماس با ما</a>
+          </li>
+        </ul>
+      </nav>
+      <!-- End Footer Quick Links -->
+
+      <!-- Footer Contact -->
+      <div class="footer-col">
+        <h2 class="footer-title">اطلاعات تماس</h2>
+        <ul class="footer-list">
+          <li class="footer-item">
+            <a href="tel:+982112345678" class="footer-link"> 021-12345678 </a>
+          </li>
+          <li class="footer-item">
+            <a href="mailto:info@example.com" class="footer-link">info@example.com</a>
+          </li>
+          <li class="footer-item">تهران، نشانی نمونه، پلاک ۱</li>
+        </ul>
+      </div>
+      <!-- End Footer Contact -->
+
+      <!-- Footer Social Networks -->
+      <div class="footer-col">
+        <h2 class="footer-title">شبکه‌های اجتماعی</h2>
+        <ul class="social-list">
+          <li class="social-item">
+            <a href="#" class="social-link" aria-label="اینستاگرام">
+              <img
+                src="{% static 'images/icons/instagram.svg' %}"
+                alt=""
+                class="social-icon"
+              />
+            </a>
+          </li>
+          <li class="social-item">
+            <a href="#" class="social-link" aria-label="تلگرام">
+              <img
+                src="{% static 'images/icons/telegram.svg' %}"
+                alt=""
+                class="social-icon"
+              />
+            </a>
+          </li>
+          <li class="social-item">
+            <a href="#" class="social-link" aria-label="آپارات">
+              <img
+                src="{% static 'images/icons/aparat.svg' %}"
+                alt=""
+                class="social-icon"
+              />
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- End Footer Social Networks -->
+    </div>
+
+    <p class="footer-copy">
+      &copy; {% now "Y" %} باغ فردوس. تمامی حقوق محفوظ است.
+    </p>
+  </div>
+</footer>

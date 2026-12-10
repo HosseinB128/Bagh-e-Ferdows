@@ -1,0 +1,132 @@
+@use "../base/variables";
+
+// Footer (.footer)
+.footer {
+  background-color: variables.$color-cypress;
+  color: variables.$color-ivory-muted;
+  padding: 70px 0 28px;
+
+  // Footer Grid (.footer-grid)
+  .footer-grid {
+    @include variables.grid-columns(3, 40px);
+
+    // Footer Column (.footer-col)
+    .footer-col {
+      .footer-title {
+        position: relative;
+        font-size: variables.fs("medium");
+        color: variables.$color-gold;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+
+        &::after {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          right: 0;
+          width: 40px;
+          height: 2px;
+          background-color: variables.$color-gold;
+        }
+      }
+
+      // Footer List (.footer-list)
+      .footer-list {
+        .footer-item {
+          margin-bottom: 8px;
+
+          .footer-link {
+            transition: color 0.3s ease;
+
+            &:hover {
+              color: variables.$color-gold;
+            }
+          }
+        }
+      }
+      // End Footer List (.footer-list)
+
+      // Social List (.social-list)
+      .social-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+
+        .social-item {
+          .social-link {
+            @include variables.flex-center;
+            width: 46px;
+            height: 46px;
+            border: 1px solid variables.$color-line-light;
+            border-radius: 50%;
+            transition:
+              background-color 0.3s ease,
+              border-color 0.3s ease,
+              transform 0.25s ease;
+
+            // Icons are turned white with a filter (works with any single-color SVG)
+            .social-icon {
+              width: 22px;
+              height: 22px;
+              filter: brightness(0) invert(1);
+              transition: filter 0.3s ease;
+            }
+
+            &:hover {
+              background-color: variables.$color-gold;
+              border-color: variables.$color-gold;
+              transform: translateY(-3px);
+
+              .social-icon {
+                filter: brightness(0);
+              }
+            }
+          }
+        }
+      }
+      // End Social List (.social-list)
+    }
+    // End Footer Column (.footer-col)
+  }
+  // End Footer Grid (.footer-grid)
+
+  // Footer Copyright (.footer-copy)
+  .footer-copy {
+    margin-top: 50px;
+    padding-top: 24px;
+    border-top: 1px solid variables.$color-line-light;
+    text-align: center;
+    font-size: variables.fs("small");
+  }
+  // End Footer Copyright (.footer-copy)
+}
+// End Footer (.footer)
+
+// Responsive Breakpoints
+// Below 850px
+@media (max-width: variables.$bp-md) {
+  .footer {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+
+      .footer-col:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+// End Below 850px
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .footer {
+    padding: 50px 0 24px;
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

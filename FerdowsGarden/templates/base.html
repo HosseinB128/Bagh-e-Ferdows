@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="{% block meta_description %}باغ فردوس؛ روایتگر زیبایی، تاریخ و هنر{% endblock meta_description %}"
+    />
+    <title>{% block title %}باغ فردوس{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+    {% block extra_css %}{% endblock extra_css %}
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+
+    <!-- Header -->
+    {% block header %}
+    {% include "partials/_header.html" with header_modifier="header--plain" %} 
+    {% endblock header %}
+    <!-- End Header -->
+
+    <!-- MAIN -->
+    <main
+      id="main-content"
+      class="main {% block main_class %}{% endblock main_class %}"
+    >
+      {% block content %}{% endblock content %}
+    </main>
+    <!-- End MAIN -->
+
+    <!-- Footer -->
+    {% block footer %}
+    {% include "partials/_footer.html" %} 
+    {% endblock footer %}
+    <!-- End Footer -->
+
+    {% block extra_js %}
+    
+    {% endblock extra_js %}
+  </body>
+</html>

@@ -1,0 +1,354 @@
+@use "../base/variables";
+
+// Home Page Variables
+$hero-min-height: max(640px, 92vh);
+
+$hero-overlay: linear-gradient(
+  180deg,
+  variables.$overlay-strong 0%,
+  variables.$overlay-middle 55%,
+  variables.$overlay-bottom 100%
+);
+// End Home Page Variables
+
+// Shared Section Spacing (%section-padding)
+%section-padding {
+  padding: 90px 0;
+}
+// End Shared Section Spacing (%section-padding)
+
+// Top Section (Header & Hero)
+.top-section {
+  position: relative;
+  min-height: $hero-min-height;
+  display: flex;
+  flex-direction: column;
+  color: variables.$color-ivory;
+  overflow: hidden;
+
+  // Dark Gradient Overlay over Background Image
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: $hero-overlay;
+    z-index: 0;
+  }
+  // End Dark Gradient Overlay over Background Image
+
+  // Background Image (.bg-image / .bg-img)
+  .bg-image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    .bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+  // End Background Image (.bg-image / .bg-img)
+
+  // Hero Section (.hero)
+  .hero {
+    @include variables.flex-center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    text-align: center;
+    padding: 70px 24px 110px;
+
+    // Hero Content (.hero-content)
+    .hero-content {
+      max-width: 780px;
+
+      .hero-title {
+        font-size: variables.fs("hero");
+        color: variables.$color-ivory;
+        text-shadow: 0 2px 16px variables.$overlay-strong;
+
+        // Gold line under the title
+        &::after {
+          content: "";
+          display: block;
+          width: 90px;
+          height: 3px;
+          margin: 14px auto 0;
+          background-color: variables.$color-gold;
+        }
+        // End Gold line under the title
+      }
+
+      .hero-subtitle {
+        font-size: variables.fs("large");
+        color: variables.$color-ivory;
+        margin: 20px 0 40px;
+      }
+
+      .hero-action {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+    }
+    // End Hero Content (.hero-content)
+  }
+  // End Hero Section (.hero)
+}
+// End Top Section (Header & Hero)
+
+// Introduction Section (.intro-section)
+.intro-section {
+  @extend %section-padding;
+
+  // Intro Grid (.intro-grid)
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 72px;
+    align-items: center;
+
+    // Intro Image with Arch Shape (.intro-media)
+    .intro-media {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+
+      // Gold Frame behind the image
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translate(-18px, 18px);
+        border: 2px solid variables.$color-gold;
+        @include variables.arch-shape;
+        z-index: 0;
+      }
+      // End Gold Frame behind the image
+
+      .intro-img {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        aspect-ratio: 0.8;
+        object-fit: cover;
+        box-shadow: variables.$shadow-strong;
+        @include variables.arch-shape;
+      }
+    }
+    // End Intro Image with Arch Shape (.intro-media)
+
+    // Intro Content (.intro-content)
+    .intro-content {
+      .intro-title {
+        position: relative;
+        font-size: variables.fs("xlarge");
+        color: variables.$color-cypress;
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+
+        &::after {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          right: 0;
+          width: 70px;
+          height: 3px;
+          background-color: variables.$color-gold;
+        }
+      }
+
+      .intro-text {
+        font-size: variables.fs("medium");
+        color: variables.$color-text-muted;
+        margin-bottom: 30px;
+      }
+    }
+    // End Intro Content (.intro-content)
+  }
+  // End Intro Grid (.intro-grid)
+}
+// End Introduction Section (.intro-section)
+
+// Featured Cards Section (.features-section)
+.features-section {
+  @extend %section-padding;
+  background-color: variables.$color-sand;
+
+  .features-grid {
+    @include variables.grid-columns(3, 28px);
+  }
+}
+// End Featured Cards Section (.features-section)
+
+// Visit Information Section (.visit-section)
+.visit-section {
+  @extend %section-padding;
+  background-color: variables.$color-turquoise;
+  color: variables.$color-ivory;
+
+  // Visit Grid (.visit-grid)
+  .visit-grid {
+    @include variables.grid-columns(4, 0);
+
+    // Single Visit Item (.visit-item)
+    .visit-item {
+      padding: 8px 24px;
+      text-align: center;
+
+      // Vertical separator between items
+      &:not(:last-child) {
+        border-left: 1px solid variables.$color-line-light;
+      }
+      // End Vertical separator between items
+
+      // Gold diamond above each item
+      &::before {
+        @include variables.diamond(12px);
+        display: block;
+        margin: 0 auto 18px;
+      }
+      // End Gold diamond above each item
+
+      .visit-item-title {
+        font-size: 1.25rem;
+        color: variables.$color-ivory;
+        margin-bottom: 6px;
+      }
+
+      .visit-item-text {
+        color: variables.$color-ivory;
+      }
+    }
+    // End Single Visit Item (.visit-item)
+  }
+  // End Visit Grid (.visit-grid)
+
+  // Visit Action (.visit-action)
+  .visit-action {
+    text-align: center;
+    margin-top: 56px;
+
+    .visit-link {
+      @include variables.button-style(
+        $bg: variables.$color-ivory,
+        $style: "outline",
+        $hover-color: variables.$color-turquoise
+      );
+      font-weight: 500;
+      padding: 11px 34px;
+    }
+  }
+  // End Visit Action (.visit-action)
+}
+// End Visit Information Section (.visit-section)
+
+// Responsive Breakpoints
+// Below 1024px
+@media (max-width: variables.$bp-lg) {
+  .intro-section,
+  .features-section,
+  .visit-section {
+    padding: 75px 0;
+  }
+
+  .intro-section {
+    .intro-grid {
+      gap: 48px;
+    }
+  }
+
+  .visit-section {
+    .visit-grid {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 40px;
+
+      .visit-item {
+        &:not(:last-child) {
+          border-left: none;
+        }
+      }
+    }
+  }
+}
+// End Below 1024px
+
+// Below 850px
+@media (max-width: variables.$bp-md) {
+  .intro-section {
+    .intro-grid {
+      grid-template-columns: 1fr;
+
+      .intro-media {
+        max-width: 380px;
+      }
+
+      .intro-content {
+        text-align: center;
+
+        .intro-title {
+          &::after {
+            right: 50%;
+            transform: translateX(50%);
+          }
+        }
+      }
+    }
+  }
+
+  .features-section {
+    .features-grid {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+  }
+}
+// End Below 850px
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .top-section {
+    .hero {
+      padding: 50px 20px 80px;
+
+      .hero-content {
+        .hero-title {
+          font-size: 2.8rem;
+        }
+
+        .hero-subtitle {
+          font-size: variables.fs("medium");
+        }
+      }
+    }
+  }
+
+  .intro-section,
+  .features-section,
+  .visit-section {
+    padding: 60px 0;
+  }
+
+  .intro-section {
+    .intro-grid {
+      .intro-media {
+        &::before {
+          transform: translate(-10px, 10px);
+        }
+      }
+    }
+  }
+
+  .visit-section {
+    .visit-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

@@ -1,0 +1,182 @@
+@use "sass:color";
+@use "sass:map";
+@use "sass:math";
+
+// Brand Colors
+$color-cypress: #1f3d36;
+$color-turquoise: #17756f;
+$color-turquoise-hover: color.adjust($color-turquoise, $lightness: -7%, $space: hsl);
+$color-gold: #c59a45;
+$color-gold-hover: color.adjust($color-gold, $lightness: 7%, $space: hsl);
+$color-brick: #b4532f; // Reserved for rare accents (small badges, special hover)
+$color-ivory: #faf6ee;
+$color-sand: #efe5d0;
+$color-ink: #2a2a26;
+// End Brand Colors
+
+// Neutral Colors
+$color-text-muted: #6b6558;
+$color-ivory-muted: rgba(250, 246, 238, 0.85);
+$color-line-light: rgba(250, 246, 238, 0.2);
+$color-border: #e3d6bb;
+// End Neutral Colors
+
+// Derived Colors (calculated from the brand colors)
+$overlay-strong: color.adjust($color-cypress, $alpha: -0.12);
+$overlay-middle: color.adjust($color-cypress, $alpha: -0.35);
+$overlay-bottom: color.adjust($color-cypress, $alpha: -0.22);
+$color-shadow: color.adjust($color-cypress, $alpha: -0.88);
+$color-focus-ring: color.adjust($color-turquoise, $alpha: -0.75);
+// End Derived Colors
+
+// Shadows
+$shadow-soft: 0 4px 14px $color-shadow;
+$shadow-strong: 0 12px 30px $color-shadow;
+// End Shadows
+
+// Fonts
+$font-main: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+$font-path: "../fonts/";
+
+// Font file names and their weights (Vazirmatn-Regular.woff2 ...)
+$font-files: (
+  "Regular": 400,
+  "Medium": 500,
+  "Bold": 700,
+);
+
+$font-sizes: (
+  "small": 0.9rem,
+  "normal": 1.05rem,
+  "medium": 1.15rem,
+  "large": 1.5rem,
+  "xlarge": 2rem,
+  "title": 2.4rem,
+  "hero": 4rem,
+);
+// End Fonts
+
+// Border Radius
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 18px;
+$radius-pill: 50px;
+// End Border Radius
+
+// Breakpoints
+$bp-xl: 1200px;
+$bp-lg: 1024px;
+$bp-md: 850px;
+$bp-sm: 648px;
+// End Breakpoints
+
+// Function: Get Font Size From Map (fs)
+@function fs($key) {
+  @return map.get($font-sizes, $key);
+}
+// End Function: Get Font Size From Map (fs)
+
+// Function: Pixel To Rem (px-to-rem)
+@function px-to-rem($value) {
+  $result: math.div($value, 16px);
+  @return $result * 1rem;
+}
+// End Function: Pixel To Rem (px-to-rem)
+
+// Mixin: Container (container)
+@mixin container($max-width: 1240px) {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+// End Mixin: Container (container)
+
+// Mixin: Flex Between (flex-between)
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+// End Mixin: Flex Between (flex-between)
+
+// Mixin: Flex Center (flex-center)
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+// End Mixin: Flex Center (flex-center)
+
+// Mixin: Grid Columns (grid-columns)
+@mixin grid-columns($columns, $gap: 30px) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+// End Mixin: Grid Columns (grid-columns)
+
+// Mixin: Diamond Ornament (diamond)
+@mixin diamond($size: 10px, $color: $color-gold) {
+  content: "";
+  display: inline-block;
+  width: $size;
+  height: $size;
+  background-color: $color;
+  transform: rotate(45deg);
+}
+// End Mixin: Diamond Ornament (diamond)
+
+// Mixin: Arch Shape (arch-shape)
+@mixin arch-shape($bottom-radius: $radius-md) {
+  border-top-right-radius: 50% 37.5%;
+  border-top-left-radius: 50% 37.5%;
+  border-bottom-right-radius: $bottom-radius;
+  border-bottom-left-radius: $bottom-radius;
+}
+// End Mixin: Arch Shape (arch-shape)
+
+// Mixin: Button Style (button-style)
+@mixin button-style(
+  $bg: $color-turquoise,
+  $hover-bg: $color-turquoise-hover,
+  $color: $color-ivory,
+  $style: "solid",
+  $hover-color: $color-ivory
+) {
+  display: inline-block;
+  font-family: $font-main;
+  line-height: 1.5;
+  text-align: center;
+  border-radius: $radius-pill;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.25s ease;
+
+  @if $style == "outline" {
+    background-color: transparent;
+    color: $bg;
+    border: 2px solid $bg;
+
+    &:hover {
+      background-color: $bg;
+      border-color: $bg;
+      color: $hover-color;
+      transform: translateY(-2px);
+    }
+  } @else {
+    background-color: $bg;
+    color: $color;
+    border: 2px solid $bg;
+
+    &:hover {
+      background-color: $hover-bg;
+      border-color: $hover-bg;
+      color: $color;
+      transform: translateY(-2px);
+    }
+  }
+}
+// End Mixin: Button Style (button-style)

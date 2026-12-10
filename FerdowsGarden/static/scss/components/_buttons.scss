@@ -1,0 +1,37 @@
+@use "../base/variables";
+
+// Hero Button (.hero-btn)
+.hero-btn {
+  @include variables.button-style(
+    variables.$color-gold,
+    variables.$color-gold-hover,
+    variables.$color-cypress
+  );
+  font-size: variables.fs("medium");
+  font-weight: 700;
+  padding: 13px 40px;
+
+  // Outline Hero Button (.hero-btn--outline)
+  &--outline {
+    @include variables.button-style(
+      $bg: variables.$color-ivory,
+      $style: "outline",
+      $hover-color: variables.$color-cypress
+    );
+    font-weight: 500;
+  }
+  // End Outline Hero Button (.hero-btn--outline)
+}
+// End Hero Button (.hero-btn)
+
+// Introduction Button (.intro-btn)
+.intro-btn {
+  @include variables.button-style(
+    variables.$color-turquoise,
+    variables.$color-turquoise-hover
+  );
+  font-size: variables.fs("medium");
+  font-weight: 500;
+  padding: 12px 36px;
+}
+// End Introduction Button (.intro-btn)

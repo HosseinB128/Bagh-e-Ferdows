@@ -1,0 +1,105 @@
+{% load static %}
+{% with current_page=request.resolver_match.url_name %}
+<header class="header {{ header_modifier }}">
+  <div class="container-header">
+    <div class="navbar">
+      <!-- Logo -->
+      <div class="logo">
+        <a href="{% url 'home' %}" class="logo-link">باغ فردوس</a>
+      </div>
+      <!-- End Logo -->
+
+      <!-- Mobile Menu Toggle (CSS only) -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+      <label
+        for="nav-toggle"
+        class="nav-burger"
+        aria-label="باز و بسته کردن منو"
+      >
+        <span class="nav-burger-line"></span>
+        <span class="nav-burger-line"></span>
+        <span class="nav-burger-line"></span>
+      </label>
+      <!-- End Mobile Menu Toggle -->
+
+      <!-- Navigation -->
+      <nav class="menu" aria-label="منوی اصلی">
+        <!-- Main Links -->
+        <ul class="menu-list">
+          <li class="menu-item">
+            <a
+              href="{% url 'home' %}"
+              class="menu-link {% if current_page == 'home' %}menu-link--active{% endif %}"
+              {% if current_page == 'home' %}aria-current="page"{% endif %}
+              >صفحه اصلی</a
+            >
+          </li>
+          <li class="menu-item">
+            <a
+              href="#"
+              class="menu-link {% if current_page == 'about' %}menu-link--active{% endif %}"
+              {% if current_page == 'about' %}aria-current="page"{% endif %}
+              >معرفی باغ</a
+            >
+          </li>
+          <li class="menu-item">
+            <a
+              href="#"
+              class="menu-link {% if current_page == 'gallery' %}menu-link--active{% endif %}"
+              {% if current_page == 'gallery' %}aria-current="page"{% endif %}
+              >گالری</a
+            >
+          </li>
+          <li class="menu-item">
+            <a
+              href="#"
+              class="menu-link {% if current_page == 'memories' %}menu-link--active{% endif %}"
+              {% if current_page == 'memories' %}aria-current="page"{% endif %}
+              >خاطرات بازدید</a
+            >
+          </li>
+          <li class="menu-item">
+            <a
+              href="#"
+              class="menu-link {% if current_page == 'education' %}menu-link--active{% endif %}"
+              {% if current_page == 'education' %}aria-current="page"{% endif %}
+              >آموزش و پژوهش</a
+            >
+          </li>
+          <li class="menu-item">
+            <a
+              href="#"
+              class="menu-link {% if current_page == 'contact' %}menu-link--active{% endif %}"
+              {% if current_page == 'contact' %}aria-current="page"{% endif %}
+              >تماس با ما</a
+            >
+          </li>
+        </ul>
+        <!-- End Main Links -->
+
+        <!-- Account Links -->
+        <ul class="account-list">
+          <li class="account-item">
+            <a
+              href="#"
+              class="account-link {% if current_page == 'login' %}account-link--active{% endif %}"
+              {% if current_page == 'login' %}aria-current="page"{% endif %}
+              >ورود</a
+            >
+          </li>
+          <li class="account-item">
+            <a
+              href="#"
+              class="signup-btn"
+              {% if current_page == 'register' %}aria-current="page"{% endif %}
+              >ثبت نام</a
+            >
+          </li>
+        </ul>
+        <!-- End Account Links -->
+      </nav>
+      <!-- End Navigation -->
+    </div>
+  </div>
+</header>
+{% endwith %}

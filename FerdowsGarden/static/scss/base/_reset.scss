@@ -1,0 +1,61 @@
+@use "../base/variables";
+
+// Base Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+// End Base Reset
+
+// Base Elements
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+fieldset {
+  border: none;
+}
+// End Base Elements
+
+// Smooth Scroll (only for users who did not turn animations off)
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+// End Smooth Scroll
+
+// Keyboard Focus Style
+:focus-visible {
+  outline: 3px solid variables.$color-gold;
+  outline-offset: 3px;
+}
+// End Keyboard Focus Style
+
+// Containers (.container-header / .container-section / .container-footer)
+@each $name in header, section, footer {
+  .container-#{$name} {
+    @include variables.container;
+  }
+}
+// End Containers (.container-header / .container-section / .container-footer)
