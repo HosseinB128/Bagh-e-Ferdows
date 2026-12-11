@@ -19,5 +19,4 @@ urlpatterns = [
 
     path('login/', TemplateView.as_view(template_name='accounts/login.html'), name='login'),
     path('register/', TemplateView.as_view(template_name='accounts/register.html'), name='register'),
-    path('contact/', TemplateView.as_view(template_name='about_us/contact.html'), name='contact'),
-]
+    ]
