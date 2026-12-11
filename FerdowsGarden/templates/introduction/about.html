@@ -41,9 +41,10 @@
     {% include "partials/_section_heading.html" with title="بخش‌های مهم باغ" subtitle="دو بخش اصلی مجموعه را بهتر بشناسید" %}
 
     <div class="features-grid features-grid--two">
-      {% include "partials/_feature_card.html" with image="images/article_garden_sections.jpg" alt="محوطه‌ی باغ فردوس" title="محوطه‌ی باغ" text="قدم زدن در فضای سبز و آشنایی با عمارت‌ها و گذرگاه‌های باغ." url_name="grounds" %}
-
-      {% include "partials/_feature_card.html" with image="images/article_cinema_museum.jpg" alt="موزه‌ی سینمای ایران" title="موزه‌ی سینما" text="آشنایی با سینماها و تالارهای موزه‌ی سینمای ایران." url_name="cinema" %}
+      {% url 'grounds' as grounds_url %}
+      {% include "partials/_feature_card.html" with image="images/article_garden_sections.jpg" alt="محوطه‌ی باغ فردوس" title="محوطه‌ی باغ" text="قدم زدن در فضای سبز و آشنایی با عمارت‌ها و گذرگاه‌های باغ." url=grounds_url %}
+      {% url 'cinema' as cinema_url  %}
+      {% include "partials/_feature_card.html" with image="images/article_cinema_museum.jpg" alt="موزه‌ی سینمای ایران" title="موزه‌ی سینما" text="آشنایی با سینماها و تالارهای موزه‌ی سینمای ایران." url=cinema_url %}
     </div>
   </div>
 </section>
@@ -81,11 +82,11 @@
         <dl class="info-list">
           <div class="info-row">
             <dt class="info-term">ساعات بازدید</dt>
-            <dd class="info-value">هر روز، از ساعت ۹ تا ۱۷</dd>
+            <dd class="info-value">{{place.visiting_hour}}</dd>
           </div>
           <div class="info-row">
             <dt class="info-term">روزهای بازدید</dt>
-            <dd class="info-value">شنبه تا پنجشنبه</dd>
+            <dd class="info-value">{{place.visiting_day}}</dd>
           </div>
         </dl>
       </article>
@@ -102,18 +103,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr class="price-table-row">
-              <th scope="row" class="price-table-cell">عمومی</th>
-              <td class="price-table-cell">۵۰٬۰۰۰</td>
-            </tr>
-            <tr class="price-table-row">
-              <th scope="row" class="price-table-cell">گروهی / دانشجویی</th>
-              <td class="price-table-cell">۳۰٬۰۰۰</td>
-            </tr>
-            <tr class="price-table-row">
-              <th scope="row" class="price-table-cell">خارجی</th>
-              <td class="price-table-cell">۲۰۰٬۰۰۰</td>
-            </tr>
+            {% for ticket in tickets %}
+              <tr class="price-table-row">
+                <th scope="row" class="price-table-cell">{{ticket.visitor_group}}</th>
+                <td class="price-table-cell">{{ticket.price}}</td>
+              </tr>
+            {% endfor %}
           </tbody>
         </table>
       </article>
@@ -123,10 +118,7 @@
       <article class="visit-plan-card visit-plan-card--wide">
         <h3 class="visit-plan-title">قوانین و مقررات</h3>
         <ul class="rules-list">
-          <li class="rules-item">ورود حیوانات به محوطه ممنوع است.</li>
-          <li class="rules-item">لطفاً آرامش و نظم مجموعه را رعایت کنید.</li>
-          <li class="rules-item">فضای سبز و تجهیزات باغ را پاکیزه نگه دارید.</li>
-          <li class="rules-item">عکاسی حرفه‌ای با هماهنگی قبلی انجام می‌شود.</li>
+          <li class="rules-item">{{place.rules_regulations}}</li>
         </ul>
       </article>
       <!-- End Rules -->

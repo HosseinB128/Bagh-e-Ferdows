@@ -5,11 +5,7 @@ from apps.main import views
 urlpatterns = [
     path('', views.index, name='home'),
 
-    path('about/', TemplateView.as_view(template_name='introduction/about.html'), name='about'),
-    path('about/history/', TemplateView.as_view(template_name='introduction/history.html'), name='history'),
-    path('about/grounds/', TemplateView.as_view(template_name='introduction/grounds.html'), name='grounds'),
-    path('about/cinema/', TemplateView.as_view(template_name='introduction/cinema.html'), name='cinema'),
-
+    
     path('education/', TemplateView.as_view(template_name='education/articles.html'), name='education'),
     path('education/articles/<int:pk>/', TemplateView.as_view(template_name='education/article_detail.html'), name='article_detail'),
     path('education/workshops/', TemplateView.as_view(template_name='education/workshops.html'), name='workshops'),
