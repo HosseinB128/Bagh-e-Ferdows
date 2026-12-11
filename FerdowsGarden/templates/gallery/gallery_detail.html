@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}نمای عمارت | گالری باغ فردوس{% endblock title %}
+
+{% block meta_description %}تصاویر آلبوم «نمای عمارت» از باغ فردوس.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="نمای عمارت" subtitle="۱۵ آذر ۱۴۰۵" parent_url_name="gallery" parent_label="گالری تصاویر" %}
+
+<section class="gallery-detail-section">
+  <div class="container-section">
+    <p class="gallery-detail-text">
+      لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده
+      از طراحان گرافیک است.
+    </p>
+
+    <ul class="photo-grid">
+      {% include "partials/_photo_item.html" with image="images/article_history.jpg" alt="نمای عمارت از روبه‌رو" caption="نمای عمارت از روبه‌رو" %}
+      {% include "partials/_photo_item.html" with image="images/article_garden_sections.jpg" alt="ورودی عمارت" caption="ورودی عمارت" %}
+      {% include "partials/_photo_item.html" with image="images/bagh_ferdows_introduction_maintemplate.jpg" alt="جزئیات نما" caption="جزئیات نما" %}
+      {% include "partials/_photo_item.html" with image="images/hero_bagh_ferdows.jpg" alt="عمارت در میان درختان" caption="عمارت در میان درختان" %}
+      {% include "partials/_photo_item.html" with image="images/article_cinema_museum.jpg" alt="نمایی نزدیک" caption="نمایی نزدیک" %}
+      {% include "partials/_photo_item.html" with image="images/article_history.jpg" alt="نمای عمارت در غروب" caption="نمای عمارت در غروب" %}
+    </ul>
+
+    <div class="content-footer">
+      <a href="{% url 'gallery' %}" class="back-link">بازگشت به گالری</a>
+    </div>
+  </div>
+</section>
+{% endblock content %}

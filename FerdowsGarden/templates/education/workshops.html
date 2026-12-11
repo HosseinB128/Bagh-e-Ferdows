@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}کارگاه‌ها | باغ فردوس{% endblock title %}
+
+{% block meta_description %}کارگاه‌های در حال برگزاری و برگزارشده‌ی باغ فردوس.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="کارگاه‌ها" subtitle="کارگاه‌های در حال برگزاری و برگزارشده‌ی باغ فردوس" parent_url_name="education" parent_label="آموزش و پژوهش" %}
+
+{% include "partials/_education_tabs.html" with tab="workshops" %}
+
+<!-- Ongoing Workshops Section -->
+<section class="list-section" id="ongoing">
+  <div class="container-section">
+    {% include "partials/_section_heading.html" with title="کارگاه‌های در حال برگزاری" %}
+
+    <div class="list-stack">
+      {% include "partials/_list_item.html" with image="images/article_history.jpg" title="کارگاه آشنایی با تاریخ سینمای ایران" url_name="workshop_detail" url_arg=1 link_text="مشاهده‌ی کارگاه" %}
+
+      {% include "partials/_list_item.html" with image="images/article_garden_sections.jpg" title="کارگاه باغ‌شناسی و طراحی باغ ایرانی" url_name="workshop_detail" url_arg=2 link_text="مشاهده‌ی کارگاه" %}
+    </div>
+  </div>
+</section>
+<!-- End Ongoing Workshops Section -->
+
+<!-- Past Workshops Section -->
+<section class="list-section list-section--alt" id="past">
+  <div class="container-section">
+    {% include "partials/_section_heading.html" with title="کارگاه‌های برگزارشده" subtitle="گزارش و تصاویر کارگاه‌های گذشته" %}
+
+    <div class="list-stack">
+      {% include "partials/_list_item.html" with image="images/article_cinema_museum.jpg" title="کارگاه عکاسی در باغ" date="۲۰ آبان ۱۴۰۵" datetime="2026-11-11" url_name="workshop_detail" url_arg=3 link_text="مشاهده‌ی گزارش" %}
+
+      {% include "partials/_list_item.html" with image="images/bagh_ferdows_introduction_maintemplate.jpg" title="کارگاه نقاشی در باغ" date="۵ آبان ۱۴۰۵" datetime="2026-10-27" url_name="workshop_detail" url_arg=4 link_text="مشاهده‌ی گزارش" %}
+    </div>
+  </div>
+</section>
+<!-- End Past Workshops Section -->
+{% endblock content %}

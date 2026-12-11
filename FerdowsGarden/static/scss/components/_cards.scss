@@ -85,3 +85,62 @@
   // End Feature Card Body (.feature-card-body)
 }
 // End Feature Card (.feature-card)
+
+// Gallery Card (.gallery-card)
+.gallery-card {
+  @include variables.card-base; 
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: variables.$shadow-strong;
+
+    .gallery-card-media {
+      .gallery-card-img {
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  // Gallery Card Media (.gallery-card-media)
+  .gallery-card-media {
+    display: block;
+    overflow: hidden;
+
+    .gallery-card-img {
+      width: 100%;
+      height: variables.px-to-rem(200px);
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+  // End Gallery Card Media (.gallery-card-media)
+
+  // Gallery Card Body (.gallery-card-body)
+  .gallery-card-body {
+    padding: 14px 18px 18px;
+
+    .gallery-card-title {
+      font-size: variables.fs("medium");
+      color: variables.$color-cypress;
+
+      .gallery-card-link {
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: variables.$color-turquoise;
+        }
+      }
+    }
+
+    .gallery-card-date {
+      font-size: variables.fs("small");
+      color: variables.$color-text-muted;
+    }
+  }
+  // End Gallery Card Body (.gallery-card-body)
+}
+// End Gallery Card (.gallery-card)

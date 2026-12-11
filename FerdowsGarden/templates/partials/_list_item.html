@@ -1,0 +1,21 @@
+{% load static %}
+<article class="list-item">
+  <a href="{% url url_name url_arg %}" class="list-item-media" tabindex="-1" aria-hidden="true">
+    <img src="{% static image %}" alt="" class="list-item-img" loading="lazy" />
+  </a>
+  <div class="list-item-body">
+    <h2 class="list-item-title">
+      <a href="{% url url_name url_arg %}" class="list-item-title-link">{{ title }}</a>
+    </h2>
+    {% if author or date %}
+    <p class="list-item-meta">
+      {% if author %}<span class="list-item-author">نویسنده: {{ author }}</span>{% endif %}
+      {% if date %}<time class="list-item-date" datetime="{{ datetime }}">{{ date }}</time>{% endif %}
+    </p>
+    {% endif %}
+    {% if summary %}
+    <p class="list-item-text">{{ summary }}</p>
+    {% endif %}
+    <a href="{% url url_name url_arg %}" class="list-item-link">{{ link_text|default:"ادامه مطلب" }}</a>
+  </div>
+</article>

@@ -1,0 +1,213 @@
+@use "../base/variables";
+
+// Form Variables
+$form-card-max-width: 600px;
+// End Form Variables
+
+// Shared Input Style (%input-base)
+%input-base {
+  width: 100%;
+  background-color: variables.$color-ivory;
+  color: variables.$color-ink;
+  border: 1px solid variables.$color-border;
+  border-radius: variables.$radius-sm;
+  font-family: inherit;
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &::placeholder {
+    color: variables.$color-text-muted;
+    opacity: 0.7;
+  }
+
+  @include variables.input-focus;
+
+  // Invalid state (only after the user typed something)
+  &:invalid:not(:placeholder-shown):not(:focus) {
+    border-color: variables.$color-brick;
+  }
+  // End Invalid state (only after the user typed something)
+}
+// End Shared Input Style (%input-base)
+
+// Form Page Main (.main--form)
+.main {
+  &--form {
+    min-height: 60vh;
+    background-image: linear-gradient(
+      180deg,
+      variables.$color-sand 0%,
+      variables.$color-ivory 100%
+    );
+  }
+}
+// End Form Page Main (.main--form)
+
+// Form Section (.form-section): centered wrapper of a single form card
+.form-section {
+  max-width: $form-card-max-width + 48px;
+  margin: 0 auto;
+  padding: 70px 24px;
+}
+// End Form Section (.form-section)
+
+// Form Card (.form-card)
+.form-card {
+  width: 100%;
+  background-color: variables.$color-white;
+  border-top: 5px solid variables.$color-gold;
+  border-radius: variables.$radius-lg;
+  box-shadow: variables.$shadow-strong;
+  padding: 44px 40px;
+
+  // Form Header (.form-header)
+  .form-header {
+    text-align: center;
+    margin-bottom: 30px;
+
+    .form-title {
+      font-size: variables.fs("xlarge");
+      color: variables.$color-cypress;
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      color: variables.$color-text-muted;
+    }
+  }
+  // End Form Header (.form-header)
+
+  // Form (.form)
+  .form {
+    // Two Columns Row (.form-row)
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 20px;
+    }
+    // End Two Columns Row (.form-row)
+
+    // Form Group (.form-group)
+    .form-group {
+      margin-bottom: 22px;
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: variables.$color-cypress;
+      }
+
+      .form-input {
+        @extend %input-base;
+        height: 52px;
+        padding: 0 18px;
+        font-size: variables.fs("normal");
+      }
+
+      .form-textarea {
+        @extend %input-base;
+        height: 150px;
+        padding: 14px 18px;
+        font-size: variables.fs("normal");
+        resize: vertical;
+      }
+
+      // File Input (.form-file)
+      .form-file {
+        width: 100%;
+        padding: 12px 14px;
+        background-color: variables.$color-ivory;
+        color: variables.$color-text-muted;
+        border: 1px dashed variables.$color-turquoise;
+        border-radius: variables.$radius-sm;
+        font-family: inherit;
+        cursor: pointer;
+        outline: none;
+        transition:
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+
+        @include variables.input-focus;
+
+        &::file-selector-button {
+          margin-left: 14px;
+          padding: 8px 20px;
+          border: none;
+          border-radius: variables.$radius-pill;
+          background-color: variables.$color-turquoise;
+          color: variables.$color-ivory;
+          font-family: inherit;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+        }
+
+        &:hover::file-selector-button {
+          background-color: variables.$color-turquoise-hover;
+        }
+      }
+      // End File Input (.form-file)
+
+      .form-hint {
+        margin-top: 8px;
+        font-size: variables.fs("small");
+        color: variables.$color-text-muted;
+      }
+    }
+    // End Form Group (.form-group)
+
+    // Form Submit (.form-action)
+    .form-action {
+      margin-top: 8px;
+    }
+    // End Form Submit (.form-action)
+  }
+  // End Form (.form)
+
+  // Switch Link (.form-switch)
+  .form-switch {
+    margin-top: 28px;
+    text-align: center;
+    color: variables.$color-text-muted;
+
+    .form-switch-link {
+      font-weight: 700;
+      color: variables.$color-turquoise;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  // End Switch Link (.form-switch)
+}
+// End Form Card (.form-card)
+
+// Responsive Breakpoints
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .form-section {
+    padding: 40px 16px;
+  }
+
+  .form-card {
+    padding: 32px 22px;
+
+    .form-header {
+      .form-title {
+        font-size: 1.7rem;
+      }
+    }
+
+    .form {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}ثبت خاطره | باغ فردوس{% endblock title %}
+
+{% block meta_description %}خاطره و تصاویر بازدید خود از باغ فردوس را ثبت کنید.{% endblock meta_description %}
+
+{% block main_class %}main--form{% endblock main_class %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="ثبت خاطره" subtitle="خاطره و عکس‌های خود را برای ما بفرستید" parent_url_name="memories" parent_label="خاطرات بازدید" %}
+
+<section class="form-section">
+  <div class="form-card">
+    <form class="form" action="{% url 'memory_create' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Name -->
+      <div class="form-group">
+        <label for="memory-name" class="form-label">نام شما</label>
+        <input type="text" id="memory-name" name="name" class="form-input" placeholder="مثلاً: نویسنده‌ی نمونه" required />
+      </div>
+      <!-- End Name -->
+
+      <!-- Text -->
+      <div class="form-group">
+        <label for="memory-text" class="form-label">متن خاطره</label>
+        <textarea id="memory-text" name="text" class="form-textarea" placeholder="خاطره‌ی خود را بنویسید..." required></textarea>
+      </div>
+      <!-- End Text -->
+
+      <!-- Images -->
+      <div class="form-group">
+        <label for="memory-images" class="form-label">تصاویر خاطره</label>
+        <input type="file" id="memory-images" name="images" class="form-file" accept="image/*" multiple />
+        <p class="form-hint">می‌توانید چند تصویر انتخاب کنید (jpg یا png).</p>
+      </div>
+      <!-- End Images -->
+
+      <!-- Submit -->
+      <div class="form-action">
+        <button type="submit" class="form-btn">ثبت خاطره</button>
+      </div>
+      <!-- End Submit -->
+    </form>
+  </div>
+</section>
+{% endblock content %}

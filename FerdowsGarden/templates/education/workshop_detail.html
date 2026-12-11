@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}کارگاه عکاسی در باغ | باغ فردوس{% endblock title %}
+
+{% block meta_description %}گزارش و تصاویر کارگاه عکاسی در باغ فردوس.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="کارگاه عکاسی در باغ" parent_url_name="workshops" parent_label="کارگاه‌ها" %}
+
+<article class="content-article">
+  <div class="container-section">
+    <!-- Main Image and Date -->
+    <figure class="cover-figure">
+      <img
+        src="{% static 'images/article_cinema_museum.jpg' %}"
+        alt="تصویر کارگاه عکاسی در باغ"
+        class="cover-img"
+      />
+    </figure>
+    <p class="article-meta">
+      <span class="article-author">تاریخ برگزاری:</span>
+      <time class="article-date" datetime="2026-11-11">۲۰ آبان ۱۴۰۵</time>
+    </p>
+    <!-- End Main Image and Date -->
+
+    <!-- Workshop Photo Gallery -->
+    <section class="content-gallery" id="gallery">
+      {% include "partials/_section_heading.html" with title="گالری تصاویر کارگاه" %}
+      <ul class="photo-grid">
+        {% include "partials/_photo_item.html" with image="images/article_history.jpg" alt="شرکت‌کنندگان در کارگاه" %}
+        {% include "partials/_photo_item.html" with image="images/article_garden_sections.jpg" alt="عکاسی در محوطه‌ی باغ" %}
+        {% include "partials/_photo_item.html" with image="images/article_cinema_museum.jpg" alt="توضیح مربی کارگاه" %}
+        {% include "partials/_photo_item.html" with image="images/hero_bagh_ferdows.jpg" alt="نمایی از باغ" %}
+        {% include "partials/_photo_item.html" with image="images/bagh_ferdows_introduction_maintemplate.jpg" alt="عمارت باغ" %}
+        {% include "partials/_photo_item.html" with image="images/article_history.jpg" alt="پایان کارگاه" %}
+      </ul>
+    </section>
+    <!-- End Workshop Photo Gallery -->
+
+    <!-- Workshop Report -->
+    <section class="content-report" id="report">
+      {% include "partials/_section_heading.html" with title="گزارش کارگاه" %}
+      <div class="content-body">
+        <h3 class="content-title">هدف کارگاه</h3>
+        <p class="content-text">
+          لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+          استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در
+          ستون و سطرآنچنان که لازم است.
+        </p>
+
+        <h3 class="content-title">شرح برگزاری</h3>
+        <p class="content-text">
+          کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و
+          متخصصان را می‌طلبد تا با نرم‌افزارها شناخت بیشتری را بدست آورد.
+        </p>
+
+        <h3 class="content-title">جمع‌بندی</h3>
+        <p class="content-text">
+          لازم است PDF ساخته شود. سطرآنچنان که لازم است و برای شرایط فعلی
+          تکنولوژی مورد نیاز.
+        </p>
+      </div>
+    </section>
+    <!-- End Workshop Report -->
+
+    <div class="content-footer">
+      <a href="{% url 'workshops' %}" class="back-link">بازگشت به کارگاه‌ها</a>
+    </div>
+  </div>
+</article>
+{% endblock content %}

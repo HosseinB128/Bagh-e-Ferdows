@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}تاریخچه‌ی باغ فردوس | باغ فردوس{% endblock title %}
+
+{% block meta_description %}تاریخچه‌ی کامل باغ فردوس از آغاز شکل‌گیری تا امروز.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="تاریخچه‌ی باغ فردوس" subtitle="روایت کامل از گذشته تا امروز" parent_url_name="about" parent_label="معرفی باغ" %}
+
+<article class="content-article">
+  <div class="container-section">
+    <!-- Wide Cover Image -->
+    <figure class="cover-figure cover-figure--wide">
+      <img
+        src="{% static 'images/article_history.jpg' %}"
+        alt="نمایی از باغ فردوس"
+        class="cover-img"
+      />
+      <figcaption class="cover-caption">نمایی از باغ فردوس (تصویر نمونه)</figcaption>
+    </figure>
+    <!-- End Wide Cover Image -->
+
+    <!-- Article Body -->
+    <div class="content-body">
+      <p class="content-lead">
+        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+        استفاده از طراحان گرافیک است.
+      </p>
+
+      <h2 class="content-title">آغاز شکل‌گیری باغ</h2>
+      <p class="content-text">
+        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+        استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در
+        ستون و سطرآنچنان که لازم است.
+      </p>
+      <p class="content-text">
+        و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود
+        ابزارهای کاربردی می‌باشد.
+      </p>
+
+      <h2 class="content-title">معماری و عمارت</h2>
+      <p class="content-text">
+        کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و
+        متخصصان را می‌طلبد تا با نرم‌افزارها شناخت بیشتری را برای طراحان
+        رایانه‌ای علی‌الخصوص طراحان خلاقی بدست آورد.
+      </p>
+      <blockquote class="content-quote">
+        جمله‌ی نمونه‌ای از متن تاریخی که می‌خواهید برجسته نمایش داده شود.
+      </blockquote>
+
+      <h2 class="content-title">تغییر کاربری و دوران معاصر</h2>
+      <p class="content-text">
+        لازم است PDF ساخته شود. سطرآنچنان که لازم است و برای شرایط فعلی
+        تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی.
+      </p>
+
+      <h2 class="content-title">باغ امروز</h2>
+      <p class="content-text">
+        در حال حاضر باغ فردوس به عنوان یک مجموعه‌ی فرهنگی و هنری پذیرای
+        بازدیدکنندگان است.
+      </p>
+    </div>
+    <!-- End Article Body -->
+
+    <!-- Content Footer -->
+    <div class="content-footer">
+      <a href="{% url 'about' %}" class="back-link">بازگشت به معرفی باغ</a>
+    </div>
+    <!-- End Content Footer -->
+  </div>
+</article>
+{% endblock content %}

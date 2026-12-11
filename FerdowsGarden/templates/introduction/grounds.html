@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}محوطه‌ی باغ | باغ فردوس{% endblock title %}
+
+{% block meta_description %}آشنایی با محوطه، فضای سبز و گذرگاه‌های باغ فردوس.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="محوطه‌ی باغ" subtitle="فضای سبز، عمارت‌ها و گذرگاه‌های باغ فردوس" parent_url_name="about" parent_label="معرفی باغ" %}
+
+<article class="content-article">
+  <div class="container-section">
+    <figure class="cover-figure">
+      <img
+        src="{% static 'images/article_garden_sections.jpg' %}"
+        alt="محوطه‌ی باغ فردوس"
+        class="cover-img"
+      />
+    </figure>
+
+    <div class="content-body">
+      <p class="content-lead">
+        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+        استفاده از طراحان گرافیک است.
+      </p>
+
+      <h2 class="content-title">فضای سبز و درختان</h2>
+      <p class="content-text">
+        چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و
+        برای شرایط فعلی تکنولوژی مورد نیاز است.
+      </p>
+
+      <h2 class="content-title">عمارت‌ها و گذرگاه‌ها</h2>
+      <p class="content-text">
+        کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و
+        متخصصان را می‌طلبد.
+      </p>
+
+      <h2 class="content-title">گوشه‌هایی برای آرام گرفتن</h2>
+      <ul class="content-list">
+        <li class="content-list-item">نیمکت‌ها و فضاهای نشستن در سایه</li>
+        <li class="content-list-item">مسیرهای پیاده‌روی در میان باغ</li>
+        <li class="content-list-item">کافه و کتاب‌فروشی در محوطه</li>
+      </ul>
+    </div>
+
+    <!-- Photo Gallery -->
+    <section class="content-gallery">
+      <h2 class="content-title">تصاویری از محوطه</h2>
+      <ul class="photo-grid">
+        {% include "partials/_photo_item.html" with image="images/article_garden_sections.jpg" alt="مسیر پیاده‌روی در باغ" caption="مسیر پیاده‌روی" %}
+        {% include "partials/_photo_item.html" with image="images/bagh_ferdows_introduction_maintemplate.jpg" alt="عمارت باغ" caption="عمارت باغ" %}
+        {% include "partials/_photo_item.html" with image="images/hero_bagh_ferdows.jpg" alt="نمای کلی باغ" caption="نمای کلی باغ" %}
+      </ul>
+    </section>
+    <!-- End Photo Gallery -->
+
+    <div class="content-footer">
+      <a href="{% url 'about' %}" class="back-link">بازگشت به معرفی باغ</a>
+      <a href="{% url 'cinema' %}" class="next-link">بخش بعدی: موزه‌ی سینما</a>
+    </div>
+  </div>
+</article>
+{% endblock content %}

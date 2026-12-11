@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}موزه‌ی سینما | باغ فردوس{% endblock title %}
+
+{% block meta_description %}آشنایی با موزه‌ی سینمای ایران، سینماها و تالارهای آن در باغ فردوس.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="موزه‌ی سینما" subtitle="سینماها و تالارهای موزه‌ی سینمای ایران" parent_url_name="about" parent_label="معرفی باغ" %}
+
+<article class="content-article">
+  <div class="container-section">
+    <figure class="cover-figure">
+      <img
+        src="{% static 'images/article_cinema_museum.jpg' %}"
+        alt="موزه‌ی سینمای ایران"
+        class="cover-img"
+      />
+    </figure>
+
+    <div class="content-body">
+      <p class="content-lead">
+        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+        استفاده از طراحان گرافیک است.
+      </p>
+
+      <h2 class="content-title">درباره‌ی موزه</h2>
+      <p class="content-text">
+        چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و
+        برای شرایط فعلی تکنولوژی مورد نیاز است.
+      </p>
+
+      <h2 class="content-title">بخش‌های موزه</h2>
+      {# بخش‌ها از روی نقشه‌ی مسیر بازدید نوشته شده‌اند #}
+      <ul class="content-list">
+        <li class="content-list-item">تالارهای اصلی موزه</li>
+        <li class="content-list-item">سینما فردوس</li>
+        <li class="content-list-item">سینما تمدن</li>
+        <li class="content-list-item">سینماتوگراف</li>
+        <li class="content-list-item">کافه ویونا و کتاب‌فروشی</li>
+      </ul>
+
+      <h2 class="content-title">برای بازدید بدانید</h2>
+      <p class="content-text">
+        برای دیدن جایگاه هر بخش، نقشه‌ی مسیر بازدید را از صفحه‌ی معرفی باغ
+        دانلود کنید.
+      </p>
+    </div>
+
+    <!-- Photo Gallery -->
+    <section class="content-gallery">
+      <h2 class="content-title">تصاویری از موزه</h2>
+      <ul class="photo-grid">
+        {% include "partials/_photo_item.html" with image="images/article_cinema_museum.jpg" alt="تالار موزه" caption="تالار موزه" %}
+        {% include "partials/_photo_item.html" with image="images/article_history.jpg" alt="سالن سینما" caption="سالن سینما" %}
+        {% include "partials/_photo_item.html" with image="images/article_garden_sections.jpg" alt="ورودی موزه" caption="ورودی موزه" %}
+      </ul>
+    </section>
+    <!-- End Photo Gallery -->
+
+    <div class="content-footer">
+      <a href="{% url 'about' %}" class="back-link">بازگشت به معرفی باغ</a>
+      <a href="{% url 'grounds' %}" class="next-link">بخش قبلی: محوطه‌ی باغ</a>
+    </div>
+  </div>
+</article>
+{% endblock content %}

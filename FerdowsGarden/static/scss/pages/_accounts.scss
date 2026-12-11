@@ -1,0 +1,46 @@
+@use "../base/variables";
+
+// Login Page: Options Row (.form-options)
+.form-card {
+  .form {
+    .form-options {
+      @include variables.flex-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+      font-size: 0.95rem;
+
+      // Remember Me (.form-check)
+      .form-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .form-checkbox {
+          width: 18px;
+          height: 18px;
+          accent-color: variables.$color-turquoise;
+          cursor: pointer;
+        }
+
+        .form-check-label {
+          cursor: pointer;
+        }
+      }
+      // End Remember Me (.form-check)
+
+      // Forgot Password Link (.form-forgot)
+      .form-forgot {
+        color: variables.$color-turquoise;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: variables.$color-turquoise-hover;
+          text-decoration: underline;
+        }
+      }
+      // End Forgot Password Link (.form-forgot)
+    }
+  }
+}
+// End Login Page: Options Row (.form-options)

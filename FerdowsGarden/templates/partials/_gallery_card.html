@@ -1,0 +1,12 @@
+{% load static %}
+<li class="gallery-card">
+  <a href="{% url 'gallery_detail' url_arg %}" class="gallery-card-media">
+    <img src="{% static image %}" alt="{{ alt }}" class="gallery-card-img" loading="lazy" />
+  </a>
+  <div class="gallery-card-body">
+    <h2 class="gallery-card-title">
+      <a href="{% url 'gallery_detail' url_arg %}" class="gallery-card-link">{{ title }}</a>
+    </h2>
+    <time class="gallery-card-date" datetime="{{ datetime }}">{{ date }}</time>
+  </div>
+</li>

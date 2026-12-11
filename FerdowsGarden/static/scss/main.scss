@@ -12,8 +12,19 @@
 @use "components/buttons";
 @use "components/cards";
 @use "components/footer";
+@use "components/page-banner";
+@use "components/content";
+@use "components/photos";
+@use "components/lists";
+@use "components/tabs";
+@use "components/forms";
 // End Components
 
 // Pages
 @use "pages/home";
+@use "pages/about";
+@use "pages/memories";
+@use "pages/gallery";
+@use "pages/accounts";
+@use "pages/contact";
 // End Pages

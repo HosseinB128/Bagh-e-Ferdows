@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}ورود | باغ فردوس{% endblock title %}
+
+{% block meta_description %}ورود به حساب کاربری باغ فردوس.{% endblock meta_description %}
+
+{% block main_class %}main--form{% endblock main_class %}
+
+{% block content %}
+<section class="form-section">
+  <div class="form-card">
+    <!-- Form Header -->
+    <div class="form-header">
+      <h1 class="form-title">ورود به حساب</h1>
+      <p class="form-subtitle">برای ثبت خاطره و استفاده از امکانات سایت وارد شوید.</p>
+    </div>
+    <!-- End Form Header -->
+
+    <form class="form" action="{% url 'login' %}" method="post">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="login-username" class="form-label">نام کاربری</label>
+        <input type="text" id="login-username" name="username" class="form-input" autocomplete="username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="login-password" class="form-label">گذرواژه</label>
+        <input type="password" id="login-password" name="password" class="form-input" autocomplete="current-password" required />
+      </div>
+
+      <!-- Options -->
+      <div class="form-options">
+        <div class="form-check">
+          <input type="checkbox" id="remember" name="remember" class="form-checkbox" />
+          <label for="remember" class="form-check-label">مرا به خاطر بسپار</label>
+        </div>
+        <a href="#" class="form-forgot">گذرواژه را فراموش کرده‌اید؟</a>
+      </div>
+      <!-- End Options -->
+
+      <div class="form-action">
+        <button type="submit" class="form-btn">ورود</button>
+      </div>
+    </form>
+
+    <p class="form-switch">
+      حساب کاربری ندارید؟
+      <a href="{% url 'register' %}" class="form-switch-link">ثبت‌نام</a>
+    </p>
+  </div>
+</section>
+{% endblock content %}

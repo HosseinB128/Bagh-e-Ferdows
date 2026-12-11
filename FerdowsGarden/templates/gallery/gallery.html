@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}گالری تصاویر | باغ فردوس{% endblock title %}
+
+{% block meta_description %}گالری تصاویر باغ فردوس.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="گالری تصاویر" subtitle="مجموعه‌ای از لحظه‌های باغ فردوس" %}
+
+<section class="gallery-section">
+  <div class="container-section">
+    <ul class="gallery-grid">
+      {% include "partials/_gallery_card.html" with image="images/article_history.jpg" alt="نمای عمارت" title="نمای عمارت" date="۱۵ آذر ۱۴۰۵" datetime="2026-12-06" url_arg=1 %}
+      {% include "partials/_gallery_card.html" with image="images/article_garden_sections.jpg" alt="محوطه در بهار" title="محوطه در بهار" date="۱۰ آذر ۱۴۰۵" datetime="2026-12-01" url_arg=2 %}
+      {% include "partials/_gallery_card.html" with image="images/article_cinema_museum.jpg" alt="تالارهای موزه" title="تالارهای موزه" date="۵ آذر ۱۴۰۵" datetime="2026-11-26" url_arg=3 %}
+      {% include "partials/_gallery_card.html" with image="images/hero_bagh_ferdows.jpg" alt="پاییز در باغ" title="پاییز در باغ" date="۲۸ آبان ۱۴۰۵" datetime="2026-11-19" url_arg=4 %}
+      {% include "partials/_gallery_card.html" with image="images/bagh_ferdows_introduction_maintemplate.jpg" alt="ورودی باغ" title="ورودی باغ" date="۲۰ آبان ۱۴۰۵" datetime="2026-11-11" url_arg=5 %}
+      {% include "partials/_gallery_card.html" with image="images/article_history.jpg" alt="سینما فردوس" title="سینما فردوس" date="۱۲ آبان ۱۴۰۵" datetime="2026-11-03" url_arg=6 %}
+      {% include "partials/_gallery_card.html" with image="images/article_garden_sections.jpg" alt="کارگاه عکاسی" title="کارگاه عکاسی" date="۵ آبان ۱۴۰۵" datetime="2026-10-27" url_arg=7 %}
+      {% include "partials/_gallery_card.html" with image="images/article_cinema_museum.jpg" alt="شب‌های باغ" title="شب‌های باغ" date="۲۹ مهر ۱۴۰۵" datetime="2026-10-21" url_arg=8 %}
+    </ul>
+  </div>
+</section>
+{% endblock content %}

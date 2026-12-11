@@ -1,0 +1,101 @@
+@use "../base/variables";
+
+// Memories Section (.memories-section)
+.memories-section {
+  @include variables.section-spacing(70px);
+
+  // Toolbar (.memories-toolbar)
+  .memories-toolbar {
+    @include variables.flex-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid variables.$color-border;
+
+    .memories-intro {
+      font-size: variables.fs("large");
+      font-weight: 700;
+      color: variables.$color-cypress;
+    }
+  }
+  // End Toolbar (.memories-toolbar)
+
+  // Memories List (.memories-list)
+  .memories-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+
+    // Memory Card (.memory-card)
+    .memory-card {
+      padding: 28px 32px 30px;
+      background-color: variables.$color-white;
+      border-right: 4px solid variables.$color-gold;
+      border-radius: variables.$radius-lg;
+      box-shadow: variables.$shadow-soft;
+
+      // Memory Header (.memory-card-header)
+      .memory-card-header {
+        @include variables.flex-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px dashed variables.$color-border;
+
+        .memory-card-author {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 1.2rem;
+          color: variables.$color-cypress;
+
+          &::before {
+            @include variables.diamond(9px);
+          }
+        }
+
+        .memory-card-date {
+          font-size: variables.fs("small");
+          color: variables.$color-text-muted;
+        }
+      }
+      // End Memory Header (.memory-card-header)
+
+      .memory-card-text {
+        margin-bottom: 18px;
+        font-size: variables.fs("medium");
+        line-height: 2;
+      }
+
+      // Remove extra space if the memory has no photos
+      > :last-child {
+        margin-bottom: 0;
+      }
+      // End Remove extra space if the memory has no photos
+    }
+    // End Memory Card (.memory-card)
+  }
+  // End Memories List (.memories-list)
+}
+// End Memories Section (.memories-section)
+
+// Responsive Breakpoints
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .memories-section {
+    @include variables.section-spacing(50px);
+
+    .memories-list {
+      .memory-card {
+        padding: 22px 20px 24px;
+      }
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

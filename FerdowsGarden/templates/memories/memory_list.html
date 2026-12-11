@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}خاطرات بازدید | باغ فردوس{% endblock title %}
+
+{% block meta_description %}خاطرات بازدیدکنندگان از باغ فردوس.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="خاطرات بازدید" subtitle="خاطره‌ی خود را از باغ فردوس با دیگران به اشتراک بگذارید" %}
+
+<section class="memories-section">
+  <div class="container-section">
+    <!-- Toolbar -->
+    <div class="memories-toolbar">
+      <p class="memories-intro">خاطرات بازدیدکنندگان باغ</p>
+      <a href="{% url 'memory_create' %}" class="intro-btn">ثبت خاطره‌ی جدید</a>
+    </div>
+    <!-- End Toolbar -->
+
+    <!-- Memories List -->
+    <div class="memories-list">
+      <!-- Memory 1 -->
+      <article class="memory-card">
+        <header class="memory-card-header">
+          <h2 class="memory-card-author">نویسنده‌ی نمونه ۱</h2>
+          <time class="memory-card-date" datetime="2026-12-03">۱۲ آذر ۱۴۰۵</time>
+        </header>
+        <p class="memory-card-text">
+          لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+          استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در
+          ستون و سطرآنچنان که لازم است.
+        </p>
+        <ul class="photo-grid photo-grid--small">
+          {% include "partials/_photo_item.html" with image="images/article_history.jpg" alt="عکس خاطره" %}
+          {% include "partials/_photo_item.html" with image="images/article_garden_sections.jpg" alt="عکس خاطره" %}
+          {% include "partials/_photo_item.html" with image="images/hero_bagh_ferdows.jpg" alt="عکس خاطره" %}
+        </ul>
+      </article>
+      <!-- End Memory 1 -->
+
+      <!-- Memory 2 -->
+      <article class="memory-card">
+        <header class="memory-card-header">
+          <h2 class="memory-card-author">نویسنده‌ی نمونه ۲</h2>
+          <time class="memory-card-date" datetime="2026-11-26">۵ آذر ۱۴۰۵</time>
+        </header>
+        <p class="memory-card-text">
+          کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و
+          متخصصان را می‌طلبد.
+        </p>
+        <ul class="photo-grid photo-grid--small">
+          {% include "partials/_photo_item.html" with image="images/article_cinema_museum.jpg" alt="عکس خاطره" %}
+          {% include "partials/_photo_item.html" with image="images/bagh_ferdows_introduction_maintemplate.jpg" alt="عکس خاطره" %}
+        </ul>
+      </article>
+      <!-- End Memory 2 -->
+
+      <!-- Memory 3 (without photos) -->
+      <article class="memory-card">
+        <header class="memory-card-header">
+          <h2 class="memory-card-author">نویسنده‌ی نمونه ۳</h2>
+          <time class="memory-card-date" datetime="2026-11-19">۲۸ آبان ۱۴۰۵</time>
+        </header>
+        <p class="memory-card-text">
+          لازم است PDF ساخته شود. سطرآنچنان که لازم است و برای شرایط فعلی
+          تکنولوژی مورد نیاز و کاربردهای متنوع.
+        </p>
+      </article>
+      <!-- End Memory 3 (without photos) -->
+    </div>
+    <!-- End Memories List -->
+  </div>
+</section>
+{% endblock content %}

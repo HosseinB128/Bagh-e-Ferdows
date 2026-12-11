@@ -1,0 +1,298 @@
+@use "../base/variables";
+
+// History Section (.history-section): short history on the about page
+.history-section {
+  @include variables.section-spacing;
+
+  // History Card (.history-card)
+  .history-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: variables.$color-white;
+    border-radius: variables.$radius-lg;
+    box-shadow: variables.$shadow-strong;
+    overflow: hidden;
+
+    .history-media {
+      .history-img {
+        width: 100%;
+        height: variables.px-to-rem(420px);
+        object-fit: cover;
+      }
+    }
+
+    .history-body {
+      padding: 34px 40px 40px;
+      text-align: center;
+
+      .history-text {
+        margin-bottom: 26px;
+        font-size: variables.fs("medium");
+        line-height: 2;
+        color: variables.$color-text-muted;
+      }
+    }
+  }
+  // End History Card (.history-card)
+}
+// End History Section (.history-section)
+
+// Two Cards Version of Featured Section (.features-grid--two)
+.features-section {
+  .features-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+}
+// End Two Cards Version of Featured Section (.features-grid--two)
+
+// Route Banner (.route-banner): background image with a download button
+.route-banner {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  text-align: center;
+  color: variables.$color-ivory;
+  overflow: hidden;
+
+  // Dark Gradient Overlay over Background Image
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: variables.$gradient-overlay;
+    z-index: 0;
+  }
+  // End Dark Gradient Overlay over Background Image
+
+  // Background Image (.route-banner-bg)
+  .route-banner-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    .route-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+  // End Background Image (.route-banner-bg)
+
+  // Banner Content (.route-banner-content)
+  .route-banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    padding: 70px 24px;
+
+    .route-banner-title {
+      margin-bottom: 12px;
+      font-size: variables.fs("xlarge");
+      color: variables.$color-ivory;
+    }
+
+    .route-banner-text {
+      margin-bottom: 30px;
+      font-size: variables.fs("medium");
+      color: variables.$color-ivory;
+    }
+  }
+  // End Banner Content (.route-banner-content)
+}
+// End Route Banner (.route-banner)
+
+// Visit Plan Section (.visit-plan-section)
+.visit-plan-section {
+  @include variables.section-spacing;
+
+  // Visit Plan Grid (.visit-plan-grid)
+  .visit-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+
+    // Visit Plan Card (.visit-plan-card)
+    .visit-plan-card {
+      padding: 30px 32px 34px;
+      background-color: variables.$color-white;
+      border-top: 4px solid variables.$color-gold;
+      border-radius: variables.$radius-lg;
+      box-shadow: variables.$shadow-soft;
+
+      .visit-plan-title {
+        margin-bottom: 18px;
+        font-size: 1.35rem;
+        color: variables.$color-cypress;
+      }
+
+      // Full Width Card (.visit-plan-card--wide)
+      &--wide {
+        grid-column: 1 / -1;
+      }
+      // End Full Width Card (.visit-plan-card--wide)
+    }
+    // End Visit Plan Card (.visit-plan-card)
+  }
+  // End Visit Plan Grid (.visit-plan-grid)
+
+  // Info List (.info-list): term and value rows
+  .info-list {
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px dashed variables.$color-border;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .info-term {
+        color: variables.$color-text-muted;
+      }
+
+      .info-value {
+        font-weight: 700;
+        color: variables.$color-cypress;
+      }
+    }
+  }
+  // End Info List (.info-list)
+
+  // Price Table (.price-table)
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    .price-table-head {
+      padding: 12px 14px;
+      background-color: variables.$color-sand;
+      text-align: start;
+      font-weight: 700;
+      color: variables.$color-cypress;
+
+      &:last-child {
+        text-align: end;
+      }
+    }
+
+    .price-table-row {
+      border-bottom: 1px solid variables.$color-border;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .price-table-cell {
+        padding: 14px;
+        text-align: start;
+        font-weight: 500;
+
+        &:last-child {
+          text-align: end;
+          font-weight: 700;
+          color: variables.$color-turquoise;
+        }
+      }
+    }
+  }
+  // End Price Table (.price-table)
+
+  // Rules List (.rules-list)
+  .rules-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 30px;
+
+    .rules-item {
+      @include variables.diamond-bullet;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+  }
+  // End Rules List (.rules-list)
+}
+// End Visit Plan Section (.visit-plan-section)
+
+// Responsive Breakpoints
+// Below 1024px
+@media (max-width: variables.$bp-lg) {
+  .history-section,
+  .visit-plan-section {
+    @include variables.section-spacing(75px);
+  }
+}
+// End Below 1024px
+
+// Below 850px
+@media (max-width: variables.$bp-md) {
+  .features-section {
+    .features-grid--two {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+    }
+  }
+
+  .visit-plan-section {
+    .visit-plan-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rules-list {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+// End Below 850px
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .history-section,
+  .visit-plan-section {
+    @include variables.section-spacing(60px);
+  }
+
+  .history-section {
+    .history-card {
+      .history-media {
+        .history-img {
+          height: variables.px-to-rem(240px);
+        }
+      }
+
+      .history-body {
+        padding: 26px 22px 30px;
+      }
+    }
+  }
+
+  .route-banner {
+    min-height: 320px;
+
+    .route-banner-content {
+      padding: 50px 20px;
+
+      .route-banner-title {
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  .visit-plan-section {
+    .visit-plan-grid {
+      .visit-plan-card {
+        padding: 24px 20px 28px;
+      }
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

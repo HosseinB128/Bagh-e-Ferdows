@@ -1,0 +1,148 @@
+@use "../base/variables";
+
+// List Section (.list-section): vertical lists of articles and workshops
+.list-section {
+  @include variables.section-spacing(70px);
+
+  // Alternative Background (.list-section--alt)
+  &--alt {
+    background-color: variables.$color-sand;
+  }
+  // End Alternative Background (.list-section--alt)
+
+  // List Stack (.list-stack)
+  .list-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  // End List Stack (.list-stack)
+}
+// End List Section (.list-section)
+
+// List Item (.list-item)
+.list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) 1fr;
+  background-color: variables.$color-white;
+  border-bottom: 3px solid transparent;
+  border-radius: variables.$radius-lg;
+  box-shadow: variables.$shadow-soft;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: variables.$shadow-strong;
+    border-bottom-color: variables.$color-gold;
+
+    .list-item-media {
+      .list-item-img {
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  // List Item Media (.list-item-media)
+  .list-item-media {
+    position: relative;
+    display: block;
+    min-height: 220px;
+    overflow: hidden;
+
+    .list-item-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+  // End List Item Media (.list-item-media)
+
+  // List Item Body (.list-item-body)
+  .list-item-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 26px 30px;
+
+    .list-item-title {
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+      color: variables.$color-cypress;
+
+      .list-item-title-link {
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: variables.$color-turquoise;
+        }
+      }
+    }
+
+    // Meta: author and date (.list-item-meta)
+    .list-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      margin-bottom: 10px;
+      font-size: variables.fs("small");
+      color: variables.$color-text-muted;
+
+      .list-item-author {
+        font-weight: 500;
+        color: variables.$color-cypress;
+      }
+    }
+    // End Meta: author and date (.list-item-meta)
+
+    .list-item-text {
+      margin-bottom: 16px;
+      color: variables.$color-text-muted;
+    }
+
+    .list-item-link {
+      @include variables.arrow-link;
+      align-self: flex-start;
+    }
+  }
+  // End List Item Body (.list-item-body)
+}
+// End List Item (.list-item)
+
+// Responsive Breakpoints
+// Below 850px
+@media (max-width: variables.$bp-md) {
+  .list-item {
+    grid-template-columns: 1fr;
+
+    .list-item-body {
+      padding: 22px 22px 26px;
+    }
+  }
+}
+// End Below 850px
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .list-section {
+    @include variables.section-spacing(50px);
+  }
+
+  .list-item {
+    .list-item-body {
+      .list-item-title {
+        font-size: 1.3rem;
+      }
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

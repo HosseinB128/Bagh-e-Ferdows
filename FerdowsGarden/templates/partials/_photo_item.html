@@ -1,0 +1,11 @@
+{% load static %}
+<li class="photo-grid-item">
+  <figure class="photo-figure">
+    <a href="{% static image %}" class="photo-link" target="_blank" rel="noopener" aria-label="مشاهده‌ی تصویر در اندازه‌ی کامل">
+      <img src="{% static image %}" alt="{{ alt }}" class="photo-img" loading="lazy" />
+    </a>
+    {% if caption %}
+    <figcaption class="photo-caption">{{ caption }}</figcaption>
+    {% endif %}
+  </figure>
+</li>

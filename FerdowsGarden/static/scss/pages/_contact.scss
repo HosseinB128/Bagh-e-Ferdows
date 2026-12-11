@@ -1,0 +1,102 @@
+@use "../base/variables";
+
+// Contact Section (.contact-section)
+.contact-section {
+  @include variables.section-spacing(70px);
+
+  // Contact Grid (.contact-grid)
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 36px;
+    align-items: start;
+
+    // Contact Info (.contact-info)
+    .contact-info {
+      padding: 36px 32px;
+      background-color: variables.$color-cypress;
+      border-radius: variables.$radius-lg;
+      box-shadow: variables.$shadow-strong;
+      color: variables.$color-ivory;
+
+      .contact-info-title {
+        position: relative;
+        padding-bottom: 14px;
+        margin-bottom: 10px;
+        font-size: variables.fs("large");
+        color: variables.$color-gold;
+
+        &::after {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          right: 0;
+          width: 50px;
+          height: 2px;
+          background-color: variables.$color-gold;
+        }
+      }
+
+      // Contact Info List (.contact-info-list)
+      .contact-info-list {
+        .contact-info-item {
+          padding: 18px 0;
+          border-bottom: 1px solid variables.$color-line-light;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          .contact-info-label {
+            display: block;
+            margin-bottom: 2px;
+            font-size: variables.fs("small");
+            font-weight: 700;
+            color: variables.$color-gold;
+          }
+
+          .contact-info-value {
+            color: variables.$color-ivory;
+            transition: color 0.3s ease;
+          }
+
+          a.contact-info-value {
+            &:hover {
+              color: variables.$color-gold;
+            }
+          }
+        }
+      }
+      // End Contact Info List (.contact-info-list)
+    }
+    // End Contact Info (.contact-info)
+  }
+  // End Contact Grid (.contact-grid)
+}
+// End Contact Section (.contact-section)
+
+// Responsive Breakpoints
+// Below 1024px
+@media (max-width: variables.$bp-lg) {
+  .contact-section {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+// End Below 1024px
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .contact-section { 
+    @include variables.section-spacing(50px);
+
+    .contact-grid {
+      .contact-info {
+        padding: 28px 22px;
+      }
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints 

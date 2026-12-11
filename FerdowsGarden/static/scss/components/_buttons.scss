@@ -35,3 +35,45 @@
   padding: 12px 36px;
 }
 // End Introduction Button (.intro-btn)
+
+// Form Submit Button (.form-btn)
+.form-btn {
+  @include variables.button-style(
+    variables.$color-turquoise,
+    variables.$color-turquoise-hover
+  );
+  width: 100%;
+  font-size: variables.fs("medium");
+  font-weight: 700;
+  padding: 13px 40px;
+}
+// End Form Submit Button (.form-btn)
+
+// Back Link (.back-link): arrow points to the right (back direction in RTL)
+.back-link {
+  font-weight: 700;
+  color: variables.$color-turquoise;
+  transition: color 0.3s ease;
+
+  &::before {
+    content: "\2192";
+    display: inline-block;
+    margin-left: 8px;
+    transition: margin-left 0.3s ease;
+  }
+
+  &:hover {
+    color: variables.$color-turquoise-hover;
+
+    &::before {
+      margin-left: 14px;
+    }
+  }
+}
+// End Back Link (.back-link)
+
+// Next Link (.next-link): arrow points to the left (forward direction in RTL)
+.next-link {
+  @include variables.arrow-link;
+}
+// End Next Link (.next-link)

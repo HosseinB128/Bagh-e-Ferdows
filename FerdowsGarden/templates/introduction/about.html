@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}معرفی باغ | باغ فردوس{% endblock title %}
+
+{% block meta_description %}با تاریخچه، بخش‌های مهم، مسیر و برنامه‌ی بازدید باغ فردوس آشنا شوید.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="معرفی باغ" subtitle="تاریخچه، بخش‌ها و برنامه‌ی بازدید باغ فردوس" %}
+
+<!-- History Section (short) -->
+<section class="history-section" id="history">
+  <div class="container-section">
+    {% include "partials/_section_heading.html" with title="تاریخچه‌ی باغ" subtitle="نگاهی کوتاه به گذشته‌ی باغ فردوس" %}
+
+    <article class="history-card">
+      <figure class="history-media">
+        <img
+          src="{% static 'images/article_history.jpg' %}"
+          alt="نمایی از باغ فردوس"
+          class="history-img"
+        />
+      </figure>
+      <div class="history-body">
+        <p class="history-text">
+          لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+          استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در
+          ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز
+          است.
+        </p>
+        <a href="{% url 'history' %}" class="intro-btn">مطالعه‌ی تاریخچه‌ی کامل</a>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- End History Section (short) -->
+
+<!-- Key Parts Section -->
+<section class="features-section" id="parts">
+  <div class="container-section">
+    {% include "partials/_section_heading.html" with title="بخش‌های مهم باغ" subtitle="دو بخش اصلی مجموعه را بهتر بشناسید" %}
+
+    <div class="features-grid features-grid--two">
+      {% include "partials/_feature_card.html" with image="images/article_garden_sections.jpg" alt="محوطه‌ی باغ فردوس" title="محوطه‌ی باغ" text="قدم زدن در فضای سبز و آشنایی با عمارت‌ها و گذرگاه‌های باغ." url_name="grounds" %}
+
+      {% include "partials/_feature_card.html" with image="images/article_cinema_museum.jpg" alt="موزه‌ی سینمای ایران" title="موزه‌ی سینما" text="آشنایی با سینماها و تالارهای موزه‌ی سینمای ایران." url_name="cinema" %}
+    </div>
+  </div>
+</section>
+<!-- End Key Parts Section -->
+
+<!-- Route Banner (download visit route) -->
+<section class="route-banner" id="route">
+  <div class="route-banner-bg">
+    <img
+      src="{% static 'images/hero_bagh_ferdows.jpg' %}"
+      alt=""
+      class="route-banner-img"
+    />
+  </div>
+  <div class="route-banner-content">
+    <h2 class="route-banner-title">مسیر بازدید از باغ</h2>
+    <p class="route-banner-text">
+      نقشه‌ی مسیر بازدید را دانلود کنید و با برنامه‌ریزی کامل به باغ بیایید.
+    </p>
+    <a href="{% static 'files/ferdowsGardenPath.pdf' %}" class="hero-btn" download>دانلود مسیر بازدید (PDF)</a>
+  </div>
+</section>
+<!-- End Route Banner (download visit route) -->
+
+<!-- Visit Plan Section -->
+<section class="visit-plan-section" id="visit-plan">
+  <div class="container-section">
+    {% include "partials/_section_heading.html" with title="برنامه‌ی بازدید" subtitle="زمان، بهای بلیط و قوانین بازدید از باغ" %}
+
+    {# نمونه: این اطلاعات بعداً از مدل‌های Place و TicketPrice خوانده می‌شوند #}
+    <div class="visit-plan-grid">
+      <!-- Hours and Days -->
+      <article class="visit-plan-card">
+        <h3 class="visit-plan-title">زمان بازدید</h3>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt class="info-term">ساعات بازدید</dt>
+            <dd class="info-value">هر روز، از ساعت ۹ تا ۱۷</dd>
+          </div>
+          <div class="info-row">
+            <dt class="info-term">روزهای بازدید</dt>
+            <dd class="info-value">شنبه تا پنجشنبه</dd>
+          </div>
+        </dl>
+      </article>
+      <!-- End Hours and Days -->
+
+      <!-- Ticket Prices -->
+      <article class="visit-plan-card">
+        <h3 class="visit-plan-title">بهای بلیط</h3>
+        <table class="price-table" aria-label="بهای بلیط بر اساس گروه بازدیدکننده">
+          <thead>
+            <tr>
+              <th scope="col" class="price-table-head">گروه بازدیدکننده</th>
+              <th scope="col" class="price-table-head">بها (تومان)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="price-table-row">
+              <th scope="row" class="price-table-cell">عمومی</th>
+              <td class="price-table-cell">۵۰٬۰۰۰</td>
+            </tr>
+            <tr class="price-table-row">
+              <th scope="row" class="price-table-cell">گروهی / دانشجویی</th>
+              <td class="price-table-cell">۳۰٬۰۰۰</td>
+            </tr>
+            <tr class="price-table-row">
+              <th scope="row" class="price-table-cell">خارجی</th>
+              <td class="price-table-cell">۲۰۰٬۰۰۰</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+      <!-- End Ticket Prices -->
+
+      <!-- Rules -->
+      <article class="visit-plan-card visit-plan-card--wide">
+        <h3 class="visit-plan-title">قوانین و مقررات</h3>
+        <ul class="rules-list">
+          <li class="rules-item">ورود حیوانات به محوطه ممنوع است.</li>
+          <li class="rules-item">لطفاً آرامش و نظم مجموعه را رعایت کنید.</li>
+          <li class="rules-item">فضای سبز و تجهیزات باغ را پاکیزه نگه دارید.</li>
+          <li class="rules-item">عکاسی حرفه‌ای با هماهنگی قبلی انجام می‌شود.</li>
+        </ul>
+      </article>
+      <!-- End Rules -->
+    </div>
+  </div>
+</section>
+<!-- End Visit Plan Section -->
+{% endblock content %}

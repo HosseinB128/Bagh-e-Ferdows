@@ -33,8 +33,8 @@
       <h1 class="hero-title">باغ فردوس</h1>
       <p class="hero-subtitle">روایتگر زیبایی، تاریخ و هنر</p>
       <div class="hero-action">
-        <a href="#" class="hero-btn">معرفی باغ</a>
-        <a href="#visit" class="hero-btn hero-btn--outline">برنامه بازدید</a>
+        <a href="{% url 'about' %}" class="hero-btn">معرفی باغ</a>
+        <a href="{% url 'about' %}#visit-plan" class="hero-btn hero-btn--outline">برنامه بازدید</a>
       </div>
     </div>
   </div>
@@ -65,7 +65,7 @@
           هنر را در یک مسیر بازدید کنار هم می‌آورد. اینجا می‌شود قدم زد، دید،
           آموخت و خاطره ساخت.
         </p>
-        <a href="#" class="intro-btn">بیشتر بدانید</a>
+        <a href="{% url 'about' %}" class="intro-btn">بیشتر بدانید</a>
       </div>
       <!-- End Intro Content -->
     </div>
@@ -128,7 +128,7 @@
 
     <!-- Visit Action -->
     <div class="visit-action">
-      <a href="#" class="visit-link">اطلاعات کامل بازدید</a>
+      <a href="{% url 'about' %}#visit-plan" class="visit-link">اطلاعات کامل بازدید</a>
     </div>
     <!-- End Visit Action -->
   </div>

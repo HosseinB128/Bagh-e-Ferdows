@@ -1,0 +1,228 @@
+@use "../base/variables";
+
+// Content Article (.content-article): history, grounds, cinema, article and workshop pages
+.content-article {
+  @include variables.section-spacing(56px);
+  padding-bottom: 90px;
+}
+// End Content Article (.content-article)
+
+// Cover Figure (.cover-figure)
+.cover-figure {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  background-color: variables.$color-white;
+  border-radius: variables.$radius-lg;
+  box-shadow: variables.$shadow-strong;
+  overflow: hidden;
+
+  .cover-img {
+    width: 100%;
+    height: variables.px-to-rem(420px);
+    object-fit: cover;
+  }
+
+  .cover-caption {
+    padding: 12px 18px;
+    text-align: center;
+    font-size: variables.fs("small");
+    color: variables.$color-text-muted;
+  }
+
+  // Wide Version (.cover-figure--wide)
+  &--wide {
+    max-width: none;
+
+    .cover-img {
+      height: variables.px-to-rem(520px);
+    }
+  }
+  // End Wide Version (.cover-figure--wide)
+}
+// End Cover Figure (.cover-figure)
+
+// Article Meta (.article-meta): author and date
+.article-meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: 28px;
+  font-size: variables.fs("small");
+  color: variables.$color-text-muted;
+
+  .article-author {
+    font-weight: 500;
+    color: variables.$color-cypress;
+  }
+}
+// End Article Meta (.article-meta)
+
+// Content Body (.content-body): long text with headings
+.content-body {
+  max-width: variables.$content-max-width;
+  margin: 0 auto;
+
+  // Lead Paragraph (.content-lead)
+  .content-lead {
+    margin-bottom: 32px;
+    padding-right: 20px;
+    border-right: 4px solid variables.$color-gold;
+    font-size: 1.25rem;
+    color: variables.$color-cypress;
+  }
+  // End Lead Paragraph (.content-lead)
+
+  // Content Title (.content-title)
+  .content-title {
+    margin: 40px 0 14px;
+    font-size: 1.7rem;
+    color: variables.$color-cypress;
+
+    &::before {
+      @include variables.diamond(9px);
+      margin-left: 12px;
+      vertical-align: middle;
+      position: relative;
+      top: -2px;
+    }
+  }
+  // End Content Title (.content-title)
+
+  // Content Text (.content-text)
+  .content-text {
+    margin-bottom: 18px;
+    font-size: variables.fs("medium");
+    line-height: 2;
+  }
+  // End Content Text (.content-text)
+
+  // Quote (.content-quote)
+  .content-quote {
+    margin: 28px 0;
+    padding: 22px 28px;
+    background-color: variables.$color-sand;
+    border-right: 4px solid variables.$color-gold;
+    border-radius: variables.$radius-md;
+    font-size: variables.fs("medium");
+    font-weight: 500;
+    color: variables.$color-cypress;
+  }
+  // End Quote (.content-quote)
+
+  // List (.content-list)
+  .content-list {
+    margin-bottom: 22px;
+
+    .content-list-item {
+      @include variables.diamond-bullet;
+      margin-bottom: 10px;
+      font-size: variables.fs("medium");
+    }
+  }
+  // End List (.content-list)
+}
+// End Content Body (.content-body)
+
+// Content Gallery and Report Sections (.content-gallery / .content-report)
+.content-gallery,
+.content-report {
+  margin-top: 56px;
+
+  .content-title {
+    margin: 0 0 24px;
+    font-size: 1.7rem;
+    color: variables.$color-cypress;
+
+    &::before {
+      @include variables.diamond(9px);
+      margin-left: 12px;
+      vertical-align: middle;
+      position: relative;
+      top: -2px;
+    }
+  }
+}
+
+// Titles inside the report are smaller (h3 inside .content-body)
+.content-report {
+  .content-body {
+    .content-title {
+      margin: 32px 0 12px;
+      font-size: 1.4rem;
+    }
+  }
+}
+// End Content Gallery and Report Sections (.content-gallery / .content-report)
+
+// Content Footer (.content-footer): back and next links
+.content-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid variables.$color-border;
+}
+// End Content Footer (.content-footer)
+
+// Responsive Breakpoints
+// Below 850px
+@media (max-width: variables.$bp-md) {
+  .cover-figure {
+    .cover-img {
+      height: variables.px-to-rem(320px);
+    }
+
+    &--wide {
+      .cover-img {
+        height: variables.px-to-rem(360px);
+      }
+    }
+  }
+}
+// End Below 850px
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .content-article {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+
+  .cover-figure {
+    margin-bottom: 28px;
+
+    .cover-img {
+      height: variables.px-to-rem(240px);
+    }
+
+    &--wide {
+      .cover-img {
+        height: variables.px-to-rem(260px);
+      }
+    }
+  }
+
+  .content-body {
+    .content-lead {
+      font-size: variables.fs("medium");
+    }
+
+    .content-title {
+      font-size: 1.4rem;
+    }
+
+    .content-text {
+      font-size: variables.fs("normal");
+    }
+  }
+
+  .content-footer {
+    margin-top: 40px;
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

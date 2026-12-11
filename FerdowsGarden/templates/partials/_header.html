@@ -1,5 +1,4 @@
-{% load static %}
-{% with current_page=request.resolver_match.url_name %}
+{% load static %} {% with current_page=request.resolver_match.url_name %}
 <header class="header {{ header_modifier }}">
   <div class="container-header">
     <div class="navbar">
@@ -30,47 +29,59 @@
             <a
               href="{% url 'home' %}"
               class="menu-link {% if current_page == 'home' %}menu-link--active{% endif %}"
-              {% if current_page == 'home' %}aria-current="page"{% endif %}
+              {% if current_page == "home" %}
+                aria-current="page"
+              {% endif %}
               >صفحه اصلی</a
             >
           </li>
           <li class="menu-item">
             <a
-              href="#"
-              class="menu-link {% if current_page == 'about' %}menu-link--active{% endif %}"
-              {% if current_page == 'about' %}aria-current="page"{% endif %}
+              href="{% url 'about' %}"
+              class="menu-link {% if current_page == 'about' or current_page == 'history' or current_page == 'grounds' or current_page == 'cinema' %}menu-link--active{% endif %}"
+              {% if current_page == "about" %}
+                aria-current="page"
+              {% endif %}
               >معرفی باغ</a
             >
           </li>
           <li class="menu-item">
             <a
-              href="#"
-              class="menu-link {% if current_page == 'gallery' %}menu-link--active{% endif %}"
-              {% if current_page == 'gallery' %}aria-current="page"{% endif %}
+              href="{% url 'gallery' %}"
+              class="menu-link {% if current_page == 'gallery' or current_page == 'gallery_detail' %}menu-link--active{% endif %}"
+              {% if current_page == "gallery" %}
+                aria-current="page"
+              {% endif %}
               >گالری</a
             >
           </li>
           <li class="menu-item">
             <a
-              href="#"
-              class="menu-link {% if current_page == 'memories' %}menu-link--active{% endif %}"
-              {% if current_page == 'memories' %}aria-current="page"{% endif %}
+              href="{% url 'memories' %}"
+              class="menu-link {% if current_page == 'memories' or current_page == 'memory_create' %}menu-link--active{% endif %}"
+              {% if current_page == "memories" %}
+                aria-current="page"
+              {% endif %}
               >خاطرات بازدید</a
             >
           </li>
           <li class="menu-item">
             <a
-              href="#"
-              class="menu-link {% if current_page == 'education' %}menu-link--active{% endif %}"
-              {% if current_page == 'education' %}aria-current="page"{% endif %}
+              href="{% url 'education' %}"
+              class="menu-link {% if current_page == 'education' or current_page == 'article_detail' or current_page == 'workshops' or current_page == 'workshop_detail' %}menu-link--active{% endif %}"
+              {% if current_page == "education" %}
+                aria-current="page"
+              {% endif %}
               >آموزش و پژوهش</a
             >
           </li>
           <li class="menu-item">
             <a
-              href="#"
+              href="{% url 'contact' %}"
               class="menu-link {% if current_page == 'contact' %}menu-link--active{% endif %}"
-              {% if current_page == 'contact' %}aria-current="page"{% endif %}
+              {% if current_page == "contact" %}
+                aria-current="page"
+              {% endif %}
               >تماس با ما</a
             >
           </li>
@@ -81,18 +92,22 @@
         <ul class="account-list">
           <li class="account-item">
             <a
-              href="#"
+              href="{% url 'login' %}"
               class="account-link {% if current_page == 'login' %}account-link--active{% endif %}"
-              {% if current_page == 'login' %}aria-current="page"{% endif %}
+              {% if current_page == "login" %}
+                aria-current="page"
+              {% endif %}
               >ورود</a
             >
           </li>
           <li class="account-item">
             <a
-              href="#"
+              href="{% url 'register' %}"
               class="signup-btn"
-              {% if current_page == 'register' %}aria-current="page"{% endif %}
-              >ثبت نام</a
+              {% if current_page == "register" %}
+                aria-current="page"
+              {% endif %}
+              >ثبت‌نام</a
             >
           </li>
         </ul>

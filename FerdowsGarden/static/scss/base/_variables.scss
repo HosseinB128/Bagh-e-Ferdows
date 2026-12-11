@@ -12,6 +12,7 @@ $color-brick: #b4532f; // Reserved for rare accents (small badges, special hover
 $color-ivory: #faf6ee;
 $color-sand: #efe5d0;
 $color-ink: #2a2a26;
+$color-white: #ffffff;
 // End Brand Colors
 
 // Neutral Colors
@@ -180,3 +181,79 @@ $bp-sm: 648px;
   }
 }
 // End Mixin: Button Style (button-style)
+
+// Overlay Gradient (used on top of background images)
+$gradient-overlay: linear-gradient(
+  180deg,
+  $overlay-strong 0%,
+  $overlay-middle 55%,
+  $overlay-bottom 100%
+);
+// End Overlay Gradient
+
+// Content Width (comfortable reading width for long texts)
+$content-max-width: 820px;
+// End Content Width
+
+// Mixin: Section Spacing (section-spacing)
+@mixin section-spacing($size: 90px) {
+  padding: $size 0;
+}
+// End Mixin: Section Spacing (section-spacing)
+
+// Mixin: Input Focus (input-focus)
+@mixin input-focus {
+  &:focus {
+    border-color: $color-turquoise;
+    box-shadow: 0 0 0 3px $color-focus-ring;
+  }
+}
+// End Mixin: Input Focus (input-focus)
+
+// Mixin: Arrow Link (arrow-link)
+@mixin arrow-link(
+  $color: $color-turquoise,
+  $hover-color: $color-turquoise-hover
+) {
+  font-weight: 700;
+  color: $color;
+  transition: color 0.3s ease;
+
+  &::after {
+    content: "\2190";
+    display: inline-block;
+    margin-right: 8px;
+    transition: margin-right 0.3s ease;
+  }
+
+  &:hover {
+    color: $hover-color;
+
+    &::after {
+      margin-right: 14px;
+    }
+  }
+}
+// End Mixin: Arrow Link (arrow-link)
+
+// Mixin: Diamond Bullet (diamond-bullet)
+@mixin diamond-bullet {
+  position: relative;
+  padding-right: 26px;
+
+  &::before {
+    @include diamond(8px);
+    position: absolute;
+    right: 4px;
+    top: calc(0.95em - 4px);
+  }
+}
+// End Mixin: Diamond Bullet (diamond-bullet)
+
+// Mixin: Card Base (card-base)
+@mixin card-base($bg: $color-white) {
+  background-color: $bg;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-soft;
+}
+// End Mixin: Card Base (card-base)

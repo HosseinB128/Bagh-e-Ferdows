@@ -1,0 +1,102 @@
+@use "../base/variables";
+
+// Photo Grid (.photo-grid)
+.photo-grid {
+  @include variables.grid-columns(3, 20px);
+
+  // Small Version for Memories (.photo-grid--small)
+  &--small {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    margin-top: 6px;
+  }
+  // End Small Version for Memories (.photo-grid--small)
+
+  // Photo Item (.photo-grid-item)
+  .photo-grid-item {
+    // Photo Figure (.photo-figure)
+    .photo-figure {
+      background-color: variables.$color-white;
+      border-radius: variables.$radius-md;
+      box-shadow: variables.$shadow-soft;
+      overflow: hidden;
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: variables.$shadow-strong;
+
+        .photo-link {
+          .photo-img {
+            transform: scale(1.06);
+          }
+        }
+      }
+
+      .photo-link {
+        display: block;
+        overflow: hidden;
+
+        .photo-img {
+          width: 100%;
+          height: variables.px-to-rem(230px);
+          object-fit: cover;
+          transition: transform 0.5s ease;
+        }
+      }
+
+      .photo-caption {
+        padding: 10px 14px;
+        text-align: center;
+        font-size: variables.fs("small");
+        color: variables.$color-text-muted;
+      }
+    }
+    // End Photo Figure (.photo-figure)
+  }
+  // End Photo Item (.photo-grid-item)
+}
+// End Photo Grid (.photo-grid)
+
+// Small photos have lower height
+.photo-grid--small {
+  .photo-grid-item {
+    .photo-figure {
+      .photo-link {
+        .photo-img {
+          height: variables.px-to-rem(120px);
+        }
+      }
+    }
+  }
+}
+// End Small photos have lower height
+
+// Responsive Breakpoints
+// Below 1024px
+@media (max-width: variables.$bp-lg) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .photo-grid--small {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+// End Below 1024px
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-grid--small {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

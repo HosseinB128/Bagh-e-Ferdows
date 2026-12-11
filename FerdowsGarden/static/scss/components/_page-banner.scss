@@ -1,0 +1,98 @@
+@use "../base/variables";
+
+// Page Banner (.page-banner): title area of every inner page
+.page-banner {
+  padding: 54px 0 58px;
+  text-align: center;
+  color: variables.$color-ivory;
+  background-image: linear-gradient(
+    120deg,
+    variables.$color-cypress 40%,
+    variables.$color-turquoise-hover 150%
+  );
+  border-bottom: 4px solid variables.$color-gold;
+
+  // Breadcrumb (.breadcrumb)
+  .breadcrumb {
+    margin-bottom: 22px;
+
+    .breadcrumb-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      font-size: variables.fs("small");
+
+      .breadcrumb-item {
+        color: variables.$color-ivory-muted;
+
+        // Separator between items
+        &:not(:last-child)::after {
+          content: "\2039";
+          margin: 0 10px;
+          color: variables.$color-gold;
+        }
+        // End Separator between items
+
+        .breadcrumb-link {
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: variables.$color-gold;
+          }
+        }
+
+        // Current Page (.breadcrumb-item--current)
+        &--current {
+          color: variables.$color-gold;
+          font-weight: 500;
+        }
+        // End Current Page (.breadcrumb-item--current)
+      }
+    }
+  }
+  // End Breadcrumb (.breadcrumb)
+
+  // Page Title (.page-title)
+  .page-title {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: variables.fs("title");
+    color: variables.$color-ivory;
+
+    // Gold line under the title
+    &::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 3px;
+      margin: 14px auto 0;
+      background-color: variables.$color-gold;
+    }
+    // End Gold line under the title
+  }
+  // End Page Title (.page-title)
+
+  // Page Subtitle (.page-subtitle)
+  .page-subtitle {
+    margin-top: 18px;
+    font-size: variables.fs("medium");
+    color: variables.$color-ivory-muted;
+  }
+  // End Page Subtitle (.page-subtitle)
+}
+// End Page Banner (.page-banner)
+
+// Responsive Breakpoints
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .page-banner {
+    padding: 40px 0 44px;
+
+    .page-title {
+      font-size: 1.8rem;
+    }
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

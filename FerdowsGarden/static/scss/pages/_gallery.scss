@@ -1,0 +1,150 @@
+@use "../base/variables";
+
+// Gallery Section (.gallery-section)
+.gallery-section {
+  @include variables.section-spacing(70px);
+
+  // Gallery Grid (.gallery-grid): four photos in each row
+  .gallery-grid {
+    @include variables.grid-columns(4, 24px);
+  }
+
+  // Gallery Grid (.gallery-grid): four photos in each row
+  .gallery-grid {
+    @include variables.grid-columns(4, 24px);
+
+    // Gallery Card (.gallery-card)
+    .gallery-card {
+      background-color: variables.$color-white;
+      border-radius: variables.$radius-lg;
+      box-shadow: variables.$shadow-soft;
+      overflow: hidden;
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-6px);
+        box-shadow: variables.$shadow-strong;
+
+        .gallery-card-media {
+          .gallery-card-img {
+            transform: scale(1.06);
+          }
+        }
+      }
+
+      .gallery-card-media {
+        display: block;
+        overflow: hidden;
+
+        .gallery-card-img {
+          width: 100%;
+          height: variables.px-to-rem(200px);
+          object-fit: cover;
+          transition: transform 0.5s ease;
+        }
+      }
+
+      // Gallery Card Body (.gallery-card-body)
+      .gallery-card-body {
+        padding: 16px 18px 18px;
+
+        .gallery-card-title {
+          font-size: 1.15rem;
+          color: variables.$color-cypress;
+
+          .gallery-card-link {
+            transition: color 0.3s ease;
+
+            &:hover {
+              color: variables.$color-turquoise;
+            }
+          }
+        }
+
+        .gallery-card-date {
+          display: block;
+          margin-top: 2px;
+          font-size: variables.fs("small");
+          color: variables.$color-text-muted;
+        }
+      }
+      // End Gallery Card Body (.gallery-card-body)
+    }
+    // End Gallery Card (.gallery-card)
+  }
+  // End Gallery Grid (.gallery-grid)
+}
+// End Gallery Section (.gallery-section)
+
+// Gallery Detail Section (.gallery-detail-section): photos of one album
+.gallery-detail-section {
+  @include variables.section-spacing(60px);
+  padding-bottom: 90px;
+
+  .gallery-detail-text {
+    max-width: variables.$content-max-width;
+    margin: 0 auto 40px;
+    text-align: center;
+    font-size: variables.fs("medium");
+    color: variables.$color-text-muted;
+  }
+}
+// End Gallery Detail Section (.gallery-detail-section)
+
+// Responsive Breakpoints
+// Below 1024px
+@media (max-width: variables.$bp-lg) {
+  .gallery-section {
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+// End Below 1024px
+
+// Below 850px
+@media (max-width: variables.$bp-md) {
+  .gallery-section {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+  }
+}
+// End Below 850px
+
+// Below 648px
+@media (max-width: variables.$bp-sm) {
+  .gallery-section {
+    @include variables.section-spacing(50px);
+
+    .gallery-grid {
+      gap: 14px;
+
+      .gallery-card {
+        .gallery-card-media {
+          .gallery-card-img {
+            height: variables.px-to-rem(140px);
+          }
+        }
+
+        .gallery-card-body {
+          padding: 12px 12px 14px;
+
+          .gallery-card-title {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  }
+
+  .gallery-detail-section {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+}
+// End Below 648px
+// End Responsive Breakpoints

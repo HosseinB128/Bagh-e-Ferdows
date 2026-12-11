@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}باغ ایرانی؛ طراحی، آب و سایه | باغ فردوس{% endblock title %}
+
+{% block meta_description %}خلاصه‌ی مقاله‌ی باغ ایرانی؛ طراحی، آب و سایه.{% endblock meta_description %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title="باغ ایرانی؛ طراحی، آب و سایه" parent_url_name="education" parent_label="آموزش و پژوهش" %}
+
+<article class="content-article">
+  <div class="container-section">
+    <!-- Article Meta -->
+    <p class="article-meta">
+      <span class="article-author">نویسنده: نویسنده‌ی نمونه ۱</span>
+      <time class="article-date" datetime="2026-12-01">۱۰ آذر ۱۴۰۵</time>
+    </p>
+    <!-- End Article Meta -->
+
+    <!-- Cover Image -->
+    <figure class="cover-figure">
+      <img
+        src="{% static 'images/article_history.jpg' %}"
+        alt="تصویر مقاله"
+        class="cover-img"
+      />
+    </figure>
+    <!-- End Cover Image -->
+
+    <!-- Article Body -->
+    <div class="content-body">
+      <p class="content-lead">
+        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+        استفاده از طراحان گرافیک است.
+      </p>
+
+      <h2 class="content-title">مقدمه</h2>
+      <p class="content-text">
+        چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و
+        برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود
+        ابزارهای کاربردی می‌باشد.
+      </p>
+
+      <h2 class="content-title">آب و سایه در باغ</h2>
+      <p class="content-text">
+        کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و
+        متخصصان را می‌طلبد.
+      </p>
+      <ul class="content-list">
+        <li class="content-list-item">نقش آب در طراحی باغ</li>
+        <li class="content-list-item">جایگاه درختان و سایه</li>
+        <li class="content-list-item">مسیرها و محورهای دید</li>
+      </ul>
+
+      <h2 class="content-title">نتیجه‌گیری</h2>
+      <p class="content-text">
+        لازم است PDF ساخته شود. سطرآنچنان که لازم است و برای شرایط فعلی
+        تکنولوژی مورد نیاز.
+      </p>
+    </div>
+    <!-- End Article Body -->
+
+    <div class="content-footer">
+      <a href="{% url 'education' %}" class="back-link">بازگشت به فهرست مقالات</a>
+    </div>
+  </div>
+</article>
+{% endblock content %}

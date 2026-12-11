@@ -1,0 +1,12 @@
+<nav class="tabs" aria-label="بخش‌های آموزش و پژوهش">
+  <div class="container-section">
+    <ul class="tabs-list">
+      <li class="tabs-item">
+        <a href="{% url 'education' %}" class="tabs-link {% if tab == 'articles' %}tabs-link--active{% endif %}">مقالات</a>
+      </li>
+      <li class="tabs-item">
+        <a href="{% url 'workshops' %}" class="tabs-link {% if tab == 'workshops' %}tabs-link--active{% endif %}">کارگاه‌ها</a>
+      </li>
+    </ul>
+  </div>
+</nav>
