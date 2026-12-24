@@ -2,14 +2,11 @@ from django.urls import path
 from django.views.generic import TemplateView
 from apps.main import views
 
+app_name = 'main'
 urlpatterns = [
     path('', views.index, name='home'),
 
-    
-    path('education/', TemplateView.as_view(template_name='education/articles.html'), name='education'),
-    path('education/articles/<int:pk>/', TemplateView.as_view(template_name='education/article_detail.html'), name='article_detail'),
-    path('education/workshops/', TemplateView.as_view(template_name='education/workshops.html'), name='workshops'),
-    path('education/workshops/<int:pk>/', TemplateView.as_view(template_name='education/workshop_detail.html'), name='workshop_detail'),
+
 
     path('memories/', TemplateView.as_view(template_name='memories/memory_list.html'), name='memories'),
     path('memories/new/', TemplateView.as_view(template_name='memories/memory_create.html'), name='memory_create'),

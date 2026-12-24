@@ -16,7 +16,7 @@
     </div>
     <!-- End Form Header -->
 
-    <form class="form" action="{% url 'register' %}" method="post">
+    <form class="form" action="{% url 'main:register' %}" method="post">
       {% csrf_token %}
 
       <!-- Name Row -->
@@ -62,7 +62,7 @@
 
     <p class="form-switch">
       قبلاً ثبت‌نام کرده‌اید؟
-      <a href="{% url 'login' %}" class="form-switch-link">وارد شوید</a>
+      <a href="{% url 'main:login' %}" class="form-switch-link">وارد شوید</a>
     </p>
   </div>
 </section>

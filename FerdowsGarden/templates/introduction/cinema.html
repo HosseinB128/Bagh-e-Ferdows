@@ -6,7 +6,7 @@
 {% block meta_description %}آشنایی با موزه‌ی سینمای ایران، سینماها و تالارهای آن در باغ فردوس.{% endblock meta_description %}
 
 {% block content %}
-{% include "partials/_page_banner.html" with title="موزه‌ی سینما" subtitle="سینماها و تالارهای موزه‌ی سینمای ایران" parent_url_name="about" parent_label="معرفی باغ" %}
+{% include "partials/_page_banner.html" with title="موزه‌ی سینما" subtitle="سینماها و تالارهای موزه‌ی سینمای ایران" parent_url_name="introduction:about" parent_label="معرفی باغ" %}
 
 <article class="content-article">
   <div class="container-section">
@@ -59,8 +59,8 @@
     <!-- End Photo Gallery -->
 
     <div class="content-footer">
-      <a href="{% url 'about' %}" class="back-link">بازگشت به معرفی باغ</a>
-      <a href="{% url 'grounds' %}" class="next-link">بخش قبلی: محوطه‌ی باغ</a>
+      <a href="{% url 'introduction:about' %}" class="back-link">بازگشت به معرفی باغ</a>
+      <a href="{% url 'introduction:grounds' %}" class="next-link">بخش قبلی: محوطه‌ی باغ</a>
     </div>
   </div>
 </article>

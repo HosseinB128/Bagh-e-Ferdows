@@ -6,7 +6,7 @@
 {% block meta_description %}تاریخچه‌ی کامل باغ فردوس از آغاز شکل‌گیری تا امروز.{% endblock meta_description %}
 
 {% block content %}
-{% include "partials/_page_banner.html" with title="تاریخچه‌ی باغ فردوس" subtitle="روایت کامل از گذشته تا امروز" parent_url_name="about" parent_label="معرفی باغ" %}
+{% include "partials/_page_banner.html" with title="تاریخچه‌ی باغ فردوس" subtitle="روایت کامل از گذشته تا امروز" parent_url_name="introduction:about" parent_label="معرفی باغ" %}
 
 <article class="content-article">
   <div class="container-section">
@@ -65,7 +65,7 @@
 
     <!-- Content Footer -->
     <div class="content-footer">
-      <a href="{% url 'about' %}" class="back-link">بازگشت به معرفی باغ</a>
+      <a href="{% url 'introduction:about' %}" class="back-link">بازگشت به معرفی باغ</a>
     </div>
     <!-- End Content Footer -->
   </div>

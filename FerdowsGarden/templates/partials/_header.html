@@ -4,7 +4,7 @@
     <div class="navbar">
       <!-- Logo -->
       <div class="logo">
-        <a href="{% url 'home' %}" class="logo-link">باغ فردوس</a>
+        <a href="{% url 'main:home' %}" class="logo-link">باغ فردوس</a>
       </div>
       <!-- End Logo -->
 
@@ -27,9 +27,9 @@
         <ul class="menu-list">
           <li class="menu-item">
             <a
-              href="{% url 'home' %}"
-              class="menu-link {% if current_page == 'home' %}menu-link--active{% endif %}"
-              {% if current_page == "home" %}
+              href="{% url 'main:home' %}"
+              class="menu-link {% if current_page == 'main:home' %}menu-link--active{% endif %}"
+              {% if current_page == "main:home" %}
                 aria-current="page"
               {% endif %}
               >صفحه اصلی</a
@@ -37,9 +37,9 @@
           </li>
           <li class="menu-item">
             <a
-              href="{% url 'about' %}"
-              class="menu-link {% if current_page == 'about' or current_page == 'history' or current_page == 'grounds' or current_page == 'cinema' %}menu-link--active{% endif %}"
-              {% if current_page == "about" %}
+              href="{% url 'introduction:about' %}"
+              class="menu-link {% if current_page == 'introduction:about' or current_page == 'introduction:history' or current_page == 'introduction:grounds' or current_page == 'introduction:cinema' %}menu-link--active{% endif %}"
+              {% if current_page == "introduction:about" %}
                 aria-current="page"
               {% endif %}
               >معرفی باغ</a
@@ -47,9 +47,9 @@
           </li>
           <li class="menu-item">
             <a
-              href="{% url 'gallery' %}"
-              class="menu-link {% if current_page == 'gallery' or current_page == 'gallery_detail' %}menu-link--active{% endif %}"
-              {% if current_page == "gallery" %}
+              href="{% url 'main:gallery' %}"
+              class="menu-link {% if current_page == 'main:gallery' or current_page == 'main:gallery_detail' %}menu-link--active{% endif %}"
+              {% if current_page == "main:gallery" %}
                 aria-current="page"
               {% endif %}
               >گالری</a
@@ -57,9 +57,9 @@
           </li>
           <li class="menu-item">
             <a
-              href="{% url 'memories' %}"
-              class="menu-link {% if current_page == 'memories' or current_page == 'memory_create' %}menu-link--active{% endif %}"
-              {% if current_page == "memories" %}
+              href="{% url 'main:memories' %}"
+              class="menu-link {% if current_page == 'main:memories' or current_page == 'main:memory_create' %}menu-link--active{% endif %}"
+              {% if current_page == "main:memories" %}
                 aria-current="page"
               {% endif %}
               >خاطرات بازدید</a
@@ -67,9 +67,9 @@
           </li>
           <li class="menu-item">
             <a
-              href="{% url 'education' %}"
-              class="menu-link {% if current_page == 'education' or current_page == 'article_detail' or current_page == 'workshops' or current_page == 'workshop_detail' %}menu-link--active{% endif %}"
-              {% if current_page == "education" %}
+              href="{% url 'blog:articles' %}"
+              class="menu-link {% if current_page == 'blog:articles' or current_page == 'blog:article_detail' or current_page == 'blog:workshops' or current_page == 'blog:workshop_detail' %}menu-link--active{% endif %}"
+              {% if current_page == "blog:articles" %}
                 aria-current="page"
               {% endif %}
               >آموزش و پژوهش</a
@@ -77,9 +77,9 @@
           </li>
           <li class="menu-item">
             <a
-              href="{% url 'contact' %}"
-              class="menu-link {% if current_page == 'contact' %}menu-link--active{% endif %}"
-              {% if current_page == "contact" %}
+              href="{% url 'about_us:contact' %}"
+              class="menu-link {% if current_page == 'about_us:contact' %}menu-link--active{% endif %}"
+              {% if current_page == "about_us:contact" %}
                 aria-current="page"
               {% endif %}
               >تماس با ما</a
@@ -92,9 +92,9 @@
         <ul class="account-list">
           <li class="account-item">
             <a
-              href="{% url 'login' %}"
-              class="account-link {% if current_page == 'login' %}account-link--active{% endif %}"
-              {% if current_page == "login" %}
+              href="{% url 'main:login' %}"
+              class="account-link {% if current_page == 'main:login' %}account-link--active{% endif %}"
+              {% if current_page == "main:login" %}
                 aria-current="page"
               {% endif %}
               >ورود</a
@@ -102,9 +102,9 @@
           </li>
           <li class="account-item">
             <a
-              href="{% url 'register' %}"
+              href="{% url 'main:register' %}"
               class="signup-btn"
-              {% if current_page == "register" %}
+              {% if current_page == "main:register" %}
                 aria-current="page"
               {% endif %}
               >ثبت‌نام</a

@@ -6,63 +6,93 @@
 {% block meta_description %}خلاصه‌ی مقاله‌ی باغ ایرانی؛ طراحی، آب و سایه.{% endblock meta_description %}
 
 {% block content %}
-{% include "partials/_page_banner.html" with title="باغ ایرانی؛ طراحی، آب و سایه" parent_url_name="education" parent_label="آموزش و پژوهش" %}
+{% include "partials/_page_banner.html" with title=article.title parent_url_name="blog:articles" parent_label="لیست مقالات" %}
 
 <article class="content-article">
   <div class="container-section">
     <!-- Article Meta -->
     <p class="article-meta">
-      <span class="article-author">نویسنده: نویسنده‌ی نمونه ۱</span>
-      <time class="article-date" datetime="2026-12-01">۱۰ آذر ۱۴۰۵</time>
+      <span class="article-author">نویسندگان:
+        {% for author in article.authors.all %}
+          {{ author.name }} {{ author.family }}
+            {% if not forloop.last %}
+              ، 
+            {% endif %}
+        {% endfor %}</span>
+      <span class="article-author">گروه مقاله: {{ article.article_group.title }}</span>
+      <time class="article-date" datetime="{{ article.publication_date|date:'Y-m-d' }}">تاریخ انتشار: {{ article.publication_date|date:'d F Y' }}</time>
+      <time class="article-date" datetime="{{ article.update_date|date:'d F Y' }}">تاریخ آخرین بروز رسانی: {{ article.update_date|date:'d F Y' }}</time>
+      <span class="article-date">تعداد بازدید: {{ article.view_count }}</span>
+      <span class="article-date">کلمات کلیدی: {{ article.keywords }}</span>
     </p>
     <!-- End Article Meta -->
 
-    <!-- Cover Image -->
-    <figure class="cover-figure">
-      <img
-        src="{% static 'images/article_history.jpg' %}"
-        alt="تصویر مقاله"
-        class="cover-img"
-      />
+    <!-- Image Slider -->
+    {% with images=article.articlegallery_set.all %}
+    <figure class="cover-figure article-slider" aria-label="تصاویر مقاله">
+      <div class="slider-stage">
+        <div class="slider-slide is-active">
+          <img src="{{ media_url }}{{ article.main_img }}" alt="{{ article.title }}" class="cover-img" />
+        </div>
+        {% for item in images %}
+        <div class="slider-slide">
+          <img src="{{ media_url }}{{ item.image }}" alt="تصویر {{ forloop.counter }} از گالری مقاله" class="cover-img" />
+        </div>
+        {% endfor %}
+
+        {% if images %}
+        <button type="button" class="slider-btn slider-btn--prev" aria-label="تصویر قبلی">&#8249;</button>
+        <button type="button" class="slider-btn slider-btn--next" aria-label="تصویر بعدی">&#8250;</button>
+        <span class="slider-counter"><span class="slider-current">1</span> از {{ images|length|add:1 }}</span>
+        {% endif %}
+      </div>
+
+      {% if images %}
+      <div class="slider-thumbs">
+        <button type="button" class="slider-thumb is-active" aria-label="تصویر اصلی">
+          <img src="{{ media_url }}{{ article.main_img }}" alt="" />
+        </button>
+        {% for item in images %}
+        <button type="button" class="slider-thumb" aria-label="تصویر {{ forloop.counter }} گالری">
+          <img src="{{ media_url }}{{ item.image }}" alt="" />
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
     </figure>
-    <!-- End Cover Image -->
+    {% endwith %}
+    <!-- End Image Slider -->
 
     <!-- Article Body -->
     <div class="content-body">
-      <p class="content-lead">
-        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-        استفاده از طراحان گرافیک است.
+      <h2 class="content-title">{{ article.title }}</h2>
+
+      <h2 class="content-title">چکیده</h2>
+      <p class="content-text">
+        {{ article.abstract }}
       </p>
 
-      <h2 class="content-title">مقدمه</h2>
+      <h2 class="content-title">توضیحات</h2>
       <p class="content-text">
-        چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و
-        برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود
-        ابزارهای کاربردی می‌باشد.
+        {{ article.short_text }}
       </p>
+      
 
-      <h2 class="content-title">آب و سایه در باغ</h2>
-      <p class="content-text">
-        کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و
-        متخصصان را می‌طلبد.
-      </p>
-      <ul class="content-list">
-        <li class="content-list-item">نقش آب در طراحی باغ</li>
-        <li class="content-list-item">جایگاه درختان و سایه</li>
-        <li class="content-list-item">مسیرها و محورهای دید</li>
-      </ul>
-
-      <h2 class="content-title">نتیجه‌گیری</h2>
-      <p class="content-text">
-        لازم است PDF ساخته شود. سطرآنچنان که لازم است و برای شرایط فعلی
-        تکنولوژی مورد نیاز.
-      </p>
+      <h2 class="content-title"> فایل مقاله</h2>
+      
+      <a href="{{ media_url }}{{ article.pdf_file }}" class="hero-btn" download>دانلود فایل PDF مقاله
+        
+      </a>
     </div>
     <!-- End Article Body -->
+     
 
     <div class="content-footer">
-      <a href="{% url 'education' %}" class="back-link">بازگشت به فهرست مقالات</a>
+      <a href="{% url 'blog:articles' %}" class="back-link">بازگشت به فهرست مقالات</a>
     </div>
   </div>
 </article>
 {% endblock content %}
+{% block extra_js %}
+<script src="{% static 'js/article-slider.js' %}"></script>
+{% endblock extra_js %}

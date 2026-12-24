@@ -1,0 +1,111 @@
+@use "../base/variables";
+
+// Article Slider (.article-slider): main image + gallery images
+.article-slider {
+  // Slider Stage (.slider-stage): slides are stacked on top of each other
+  .slider-stage {
+    position: relative;
+    display: grid;
+    touch-action: pan-y;
+
+    .slider-slide {
+      grid-area: 1 / 1;
+      min-width: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+
+      &.is-active {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+    // Slider Arrows (.slider-btn)
+    .slider-btn {
+      @include variables.flex-center;
+      position: absolute;
+      top: calc(50% - 22px);
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background-color: variables.$overlay-middle;
+      color: variables.$color-ivory;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: variables.$color-turquoise;
+      }
+
+      &--prev {
+        right: 16px;
+      }
+
+      &--next {
+        left: 16px;
+      }
+    }
+    // End Slider Arrows (.slider-btn)
+
+    // Slider Counter (.slider-counter)
+    .slider-counter {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      padding: 2px 14px;
+      border-radius: variables.$radius-pill;
+      background-color: variables.$overlay-middle;
+      color: variables.$color-ivory;
+      font-size: variables.fs("small");
+    }
+    // End Slider Counter (.slider-counter)
+  }
+  // End Slider Stage (.slider-stage)
+
+  // Thumbnails (.slider-thumbs)
+  .slider-thumbs {
+    display: flex;
+    justify-content: safe center;
+    gap: 10px;
+    padding: 12px;
+    overflow-x: auto;
+
+    .slider-thumb {
+      flex: 0 0 84px;
+      height: 58px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: variables.$radius-sm;
+      background: none;
+      overflow: hidden;
+      opacity: 0.55;
+      cursor: pointer;
+      transition:
+        opacity 0.3s ease,
+        border-color 0.3s ease;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      &:hover {
+        opacity: 1;
+      } 
+
+      &.is-active {
+        opacity: 1;
+        border-color: variables.$color-gold;
+      }
+    }
+  }
+  // End Thumbnails (.slider-thumbs)
+}
+// End Article Slider (.article-slider)

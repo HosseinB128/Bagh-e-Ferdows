@@ -5,7 +5,7 @@
 {% block meta_description %}تصاویر آلبوم «نمای عمارت» از باغ فردوس.{% endblock meta_description %}
 
 {% block content %}
-{% include "partials/_page_banner.html" with title="نمای عمارت" subtitle="۱۵ آذر ۱۴۰۵" parent_url_name="gallery" parent_label="گالری تصاویر" %}
+{% include "partials/_page_banner.html" with title="نمای عمارت" subtitle="۱۵ آذر ۱۴۰۵" parent_url_name="main:gallery" parent_label="گالری تصاویر" %}
 
 <section class="gallery-detail-section">
   <div class="container-section">
@@ -24,7 +24,7 @@
     </ul>
 
     <div class="content-footer">
-      <a href="{% url 'gallery' %}" class="back-link">بازگشت به گالری</a>
+      <a href="{% url 'main:gallery' %}" class="back-link">بازگشت به گالری</a>
     </div>
   </div>
 </section>

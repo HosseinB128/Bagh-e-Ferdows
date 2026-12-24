@@ -6,7 +6,7 @@
 {% block meta_description %}گزارش و تصاویر کارگاه عکاسی در باغ فردوس.{% endblock meta_description %}
 
 {% block content %}
-{% include "partials/_page_banner.html" with title="کارگاه عکاسی در باغ" parent_url_name="workshops" parent_label="کارگاه‌ها" %}
+{% include "partials/_page_banner.html" with title="کارگاه عکاسی در باغ" parent_url_name="blog:workshops" parent_label="کارگاه‌ها" %}
 
 <article class="content-article">
   <div class="container-section">
@@ -65,7 +65,7 @@
     <!-- End Workshop Report -->
 
     <div class="content-footer">
-      <a href="{% url 'workshops' %}" class="back-link">بازگشت به کارگاه‌ها</a>
+      <a href="{% url 'blog:workshops' %}" class="back-link">بازگشت به کارگاه‌ها</a>
     </div>
   </div>
 </article>

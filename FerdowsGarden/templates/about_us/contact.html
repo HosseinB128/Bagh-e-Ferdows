@@ -47,7 +47,7 @@
         {% endfor %}
           </div>
         {% endif %}
-        <form class="form" action="{% url 'contact' %}" method="post" novalidate>
+        <form class="form" action="{% url 'about_us:contact' %}" method="post" novalidate>
           {% csrf_token %}
 
           <div class="form-row">

@@ -7,22 +7,22 @@
         <h2 class="footer-title">دسترسی سریع</h2>
         <ul class="footer-list">
           <li class="footer-item">
-            <a href="home" class="footer-link">صفحه اصلی</a>
+            <a href="{% url 'main:home' %}" class="footer-link">صفحه اصلی</a>
           </li>
           <li class="footer-item">
-            <a href="about" class="footer-link">معرفی باغ</a>
+            <a href="{% url 'introduction:about' %}" class="footer-link">معرفی باغ</a>
           </li>
           <li class="footer-item">
-            <a href="gallery" class="footer-link">گالری</a>
+            <a href="{% url 'main:gallery' %}" class="footer-link">گالری</a>
           </li>
           <li class="footer-item">
-            <a href="memories" class="footer-link">خاطرات بازدید</a>
+            <a href="{% url 'main:memories' %}" class="footer-link">خاطرات بازدید</a>
           </li>
           <li class="footer-item">
-            <a href="education" class="footer-link">آموزش و پژوهش</a>
+            <a href="{% url 'blog:articles' %}" class="footer-link">آموزش و پژوهش</a>
           </li>
           <li class="footer-item">
-            <a href="contact" class="footer-link">تماس با ما</a>
+            <a href="{% url 'about_us:contact' %}" class="footer-link">تماس با ما</a>
           </li>
         </ul>
       </nav>

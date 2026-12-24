@@ -1384,6 +1384,91 @@ a {
     grid-template-columns: 1fr;
   }
 }
+.article-slider .slider-stage {
+  position: relative;
+  display: grid;
+  touch-action: pan-y;
+}
+.article-slider .slider-stage .slider-slide {
+  grid-area: 1/1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.article-slider .slider-stage .slider-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+.article-slider .slider-stage .slider-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(31, 61, 54, 0.65);
+  color: #faf6ee;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.article-slider .slider-stage .slider-btn:hover {
+  background-color: #17756f;
+}
+.article-slider .slider-stage .slider-btn--prev {
+  right: 16px;
+}
+.article-slider .slider-stage .slider-btn--next {
+  left: 16px;
+}
+.article-slider .slider-stage .slider-counter {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  padding: 2px 14px;
+  border-radius: 50px;
+  background-color: rgba(31, 61, 54, 0.65);
+  color: #faf6ee;
+  font-size: 0.9rem;
+}
+.article-slider .slider-thumbs {
+  display: flex;
+  justify-content: safe center;
+  gap: 10px;
+  padding: 12px;
+  overflow-x: auto;
+}
+.article-slider .slider-thumbs .slider-thumb {
+  flex: 0 0 84px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  overflow: hidden;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+.article-slider .slider-thumbs .slider-thumb img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.article-slider .slider-thumbs .slider-thumb:hover {
+  opacity: 1;
+}
+.article-slider .slider-thumbs .slider-thumb.is-active {
+  opacity: 1;
+  border-color: #c59a45;
+}
+
 .visit-section, .features-section, .intro-section {
   padding: 90px 0;
 }

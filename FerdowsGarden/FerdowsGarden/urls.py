@@ -21,9 +21,10 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", include("apps.main.urls")),
-    path("about/", include("apps.introduction.urls")),
-    path("about_us/", include("apps.about_us.urls")),
+    path("", include("apps.main.urls", namespace='main')),
+    path("about/", include("apps.introduction.urls", namespace='introduction')),
+    path("about_us/", include("apps.about_us.urls", namespace='about_us')),
+    path("blog/", include("apps.blog.urls", namespace='blog')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 admin.site.site_header = "پنل مدیریت باغ فردوس"

@@ -7,11 +7,11 @@
 {% block main_class %}main--form{% endblock main_class %}
 
 {% block content %}
-{% include "partials/_page_banner.html" with title="ثبت خاطره" subtitle="خاطره و عکس‌های خود را برای ما بفرستید" parent_url_name="memories" parent_label="خاطرات بازدید" %}
+{% include "partials/_page_banner.html" with title="ثبت خاطره" subtitle="خاطره و عکس‌های خود را برای ما بفرستید" parent_url_name="main:memories" parent_label="خاطرات بازدید" %}
 
 <section class="form-section">
   <div class="form-card">
-    <form class="form" action="{% url 'memory_create' %}" method="post" enctype="multipart/form-data">
+    <form class="form" action="{% url 'main:memory_create' %}" method="post" enctype="multipart/form-data">
       {% csrf_token %}
 
       <!-- Name -->

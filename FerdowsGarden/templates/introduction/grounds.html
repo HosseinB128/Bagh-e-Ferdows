@@ -6,7 +6,7 @@
 {% block meta_description %}آشنایی با محوطه، فضای سبز و گذرگاه‌های باغ فردوس.{% endblock meta_description %}
 
 {% block content %}
-{% include "partials/_page_banner.html" with title="محوطه‌ی باغ" subtitle="فضای سبز، عمارت‌ها و گذرگاه‌های باغ فردوس" parent_url_name="about" parent_label="معرفی باغ" %}
+{% include "partials/_page_banner.html" with title="محوطه‌ی باغ" subtitle="فضای سبز، عمارت‌ها و گذرگاه‌های باغ فردوس" parent_url_name="introduction:about" parent_label="معرفی باغ" %}
 
 <article class="content-article">
   <div class="container-section">
@@ -56,8 +56,8 @@
     <!-- End Photo Gallery -->
 
     <div class="content-footer">
-      <a href="{% url 'about' %}" class="back-link">بازگشت به معرفی باغ</a>
-      <a href="{% url 'cinema' %}" class="next-link">بخش بعدی: موزه‌ی سینما</a>
+      <a href="{% url 'introduction:about' %}" class="back-link">بازگشت به معرفی باغ</a>
+      <a href="{% url 'introduction:cinema' %}" class="next-link">بخش بعدی: موزه‌ی سینما</a>
     </div>
   </div>
 </article>

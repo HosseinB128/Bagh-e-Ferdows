@@ -12,13 +12,13 @@
 <section class="list-section">
   <div class="container-section">
     <div class="list-stack">
-      {% include "partials/_list_item.html" with image="images/article_history.jpg" title="باغ ایرانی؛ طراحی، آب و سایه" author="نویسنده‌ی نمونه ۱" date="۱۰ آذر ۱۴۰۵" datetime="2026-12-01" summary="لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است." url_name="article_detail" url_arg=1 %}
-
-      {% include "partials/_list_item.html" with image="images/article_garden_sections.jpg" title="نگاهی به عمارت و محوطه‌ی باغ" author="نویسنده‌ی نمونه ۲" date="۲ آذر ۱۴۰۵" datetime="2026-11-23" summary="چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است." url_name="article_detail" url_arg=2 %}
-
-      {% include "partials/_list_item.html" with image="images/article_cinema_museum.jpg" title="موزه‌ی سینما و تاریخ تصویر" author="نویسنده‌ی نمونه ۱" date="۲۵ آبان ۱۴۰۵" datetime="2026-11-16" summary="کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه را می‌طلبد." url_name="article_detail" url_arg=3 %}
-
-      {% include "partials/_list_item.html" with image="images/bagh_ferdows_introduction_maintemplate.jpg" title="باغ فردوس در گذر زمان" author="نویسنده‌ی نمونه ۳" date="۱۸ آبان ۱۴۰۵" datetime="2026-11-09" summary="لازم است PDF ساخته شود. سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی." url_name="article_detail" url_arg=4 %}
+      {% if articles %}
+        {% for article in articles %}
+          {% include "partials/_list_item.html" with image=article.main_img views=article.view_count group=article.article_group.title title=article.title authors=article.authors.all date=article.update_date datetime=article.update_date summary=article.short_text url_name="blog:article_detail" url_arg=article.id %}
+        {% endfor %}
+      {% else %}
+        <p class="page-subtitle">مقاله‌ای یافت نشد.</p>
+      {% endif %}
     </div>
   </div>
 </section>
