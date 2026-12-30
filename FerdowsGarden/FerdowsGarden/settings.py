@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'apps.introduction.apps.IntroductionConfig',
     'apps.about_us.apps.AboutUsConfig',
     'apps.blog.apps.BlogConfig',
+    'apps.workshop.apps.WorkshopConfig',
 ]
 
 MIDDLEWARE = [

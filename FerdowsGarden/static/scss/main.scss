@@ -19,6 +19,7 @@
 @use "components/tabs";
 @use "components/forms";
 @use "components/slider";
+@use "components/pagination";
 // End Components
 
 // Pages
@@ -28,4 +29,5 @@
 @use "pages/gallery";
 @use "pages/accounts";
 @use "pages/contact";
+@use "pages/workshops";
 // End Pages

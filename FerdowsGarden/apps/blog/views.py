@@ -1,6 +1,5 @@
 from django.shortcuts import render, get_object_or_404
 from django.db.models import F
-from django.templatetags.static import static
 from .models import Article
 from django.conf import settings
 
@@ -23,14 +22,4 @@ def show_article_detail(request, article_id):
     return render(request, 'education/article_detail.html',context)
 
 # ---------------------------------------------------------------------------
-#This code is temporary.
-def show_workshops(request):
-    context = {
-        'article_history': static('images/article_history.jpg'),
-        'article_garden_sections': static('images/article_garden_sections.jpg'),
-        'article_cinema_museum': static('images/article_cinema_museum.jpg'),
-        'article_ferdows_introduction': static('images/bagh_ferdows_introduction_maintemplate.jpg'),
-    }
-    return render(request, 'education/workshops.html',context)
 
-# ---------------------------------------------------------------------------

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | باغ فردوس{% endblock title %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title=page_title parent_url_name="workshop:workshop_list" parent_label="کارگاه‌ها" %}
+
+{% include "partials/_education_tabs.html" with tab="workshops" %}
+
+<section class="list-section">
+  <div class="container-section">
+    <div class="list-stack">
+      {% for workshop in page_obj %}
+      <article class="list-item workshop-item">
+        <div class="list-item-media">
+          <img src="{{ media_url }}{{ workshop.main_img }}" alt="{{ workshop.title }}" class="list-item-img" loading="lazy" />
+        </div>
+        <div class="list-item-body">
+          <h2 class="list-item-title">{{ workshop.title }}</h2>
+          <p class="list-item-meta">
+            <span class="list-item-author">مدرس: {{ workshop.teacher }}</span>
+            <time datetime="{{ workshop.date_time_workshop|date:'c' }}">تاریخ و زمان برگزاری :{{ workshop.date_time_workshop|date:"j F Y - H:i" }}</time>
+            <span>مکان: {{ workshop.venue }}</span>
+          </p>
+          <p class="list-item-text">{{ workshop.information|linebreaksbr }}</p>
+          <p class="list-item-text"><strong>نحوه‌ی ثبت‌نام:</strong> {{ workshop.method_registration }}</p>
+          {% if is_held %}
+          <a href="{% url 'workshop:workshop_report' workshop.pk %}" class="list-item-link">متن گزارش کارگاه</a>
+          {% else %}
+          <a href="#" class="list-item-link">متن گزارش کارگاه</a>
+          {% endif %}
+        </div>
+      </article>
+      {% empty %}
+      <div class="workshop-empty">
+        <p class="workshop-empty-title">
+          {% if is_held %}هنوز کارگاهی برگزار نشده است{% else %}در حال حاضر کارگاهی در حال برگزاری نیست{% endif %}
+        </p>
+        <p class="workshop-empty-text">
+          {% if is_held %}گزارش کارگاه‌ها پس از برگزاری در این بخش قرار می‌گیرد.{% else %}به‌زودی دوباره به این صفحه سر بزنید.{% endif %}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% include "partials/_pager.html" %}
+  </div>
+</section>
+{% endblock content %}

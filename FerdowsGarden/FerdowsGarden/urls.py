@@ -25,6 +25,7 @@ urlpatterns = [
     path("about/", include("apps.introduction.urls", namespace='introduction')),
     path("about_us/", include("apps.about_us.urls", namespace='about_us')),
     path("blog/", include("apps.blog.urls", namespace='blog')),
+    path("workshop/", include("apps.workshop.urls", namespace='workshop')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 admin.site.site_header = "پنل مدیریت باغ فردوس"

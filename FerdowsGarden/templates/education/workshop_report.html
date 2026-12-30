@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}گزارش {{ workshop.title }} | باغ فردوس{% endblock title %}
+
+{% block content %}
+{% include "partials/_page_banner.html" with title=workshop.title parent_url_name="workshop:workshop_held" parent_label="کارگاه‌های برگزارشده" %}
+
+<article class="content-article">
+  <div class="container-section">
+    <!-- Image Slider -->
+    {% with images=workshop.workshopgallery_set.all %}
+    <figure class="cover-figure article-slider" aria-label="تصاویر کارگاه">
+      <div class="slider-stage">
+        <div class="slider-slide is-active">
+          <img src="{{ media_url }}{{ workshop.main_img }}" alt="{{ workshop.title }}" class="cover-img" />
+        </div>
+        {% for item in images %}
+        <div class="slider-slide">
+          <img src="{{ media_url }}{{ item.image }}" alt="تصویر {{ forloop.counter }} از گالری کارگاه" class="cover-img" />
+        </div>
+        {% endfor %}
+
+        {% if images %}
+        <button type="button" class="slider-btn slider-btn--prev" aria-label="تصویر قبلی">&#8249;</button>
+        <button type="button" class="slider-btn slider-btn--next" aria-label="تصویر بعدی">&#8250;</button>
+        <span class="slider-counter"><span class="slider-current">1</span> از {{ images|length|add:1 }}</span>
+        {% endif %}
+      </div>
+
+      {% if images %}
+      <div class="slider-thumbs">
+        <button type="button" class="slider-thumb is-active" aria-label="تصویر اصلی">
+          <img src="{{ media_url }}{{ workshop.main_img }}" alt="" />
+        </button>
+        {% for item in images %}
+        <button type="button" class="slider-thumb" aria-label="تصویر {{ forloop.counter }} گالری">
+          <img src="{{ media_url }}{{ item.image }}" alt="" />
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </figure>
+    {% endwith %}
+    <!-- End Image Slider -->
+
+    <p class="article-meta">
+      <span class="article-author">مدرس: {{ workshop.teacher }}</span>
+      <time class="article-date" datetime="{{ workshop.date_time_workshop|date:'c' }}">زمان برگزاری: {{ workshop.date_time_workshop|date:"j F Y - H:i" }}</time>
+      <span class="article-date">مکان: {{ workshop.venue }}</span>
+      <span class="article-date">تعداد بازدید گزارش: {{ workshop.report_view_count }}</span>
+    </p>
+
+    <section class="content-report">
+      {% include "partials/_section_heading.html" with title="گزارش کارگاه" %}
+      <div class="content-body">
+        <div class="content-text">{{ workshop.workshop_report|default:"گزارش این کارگاه هنوز ثبت نشده است."|linebreaks }}</div>
+      </div>
+    </section>
+
+    <div class="content-footer">
+      <a href="{% url 'workshop:workshop_held' %}" class="back-link">بازگشت به کارگاه‌های برگزارشده</a>
+    </div>
+  </div>
+</article>
+{% endblock content %}
+
+{% block extra_js %}
+<script src="{% static 'js/article-slider.js' %}"></script>
+{% endblock extra_js %}

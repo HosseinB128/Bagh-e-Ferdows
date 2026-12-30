@@ -1,0 +1,36 @@
+@use "../base/variables";
+
+// Pagination (.pagination)
+.pagination {
+  margin-top: 44px;
+
+  .pagination-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    .pagination-link {
+      @include variables.flex-center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid variables.$color-border;
+      border-radius: variables.$radius-pill;
+      background-color: variables.$color-white;
+      color: variables.$color-cypress;
+      font-weight: 700;
+      transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+
+      &:hover,
+      &--active {
+        border-color: variables.$color-turquoise;
+        background-color: variables.$color-turquoise;
+        color: variables.$color-ivory;
+      }
+    }
+  }
+}
+// End Pagination (.pagination)

@@ -1,0 +1,29 @@
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="صفحه‌بندی">
+  <ul class="pagination-list">
+    {% if page_obj.has_previous %}
+    <li><a class="pagination-link" href="?page={{ page_obj.previous_page_number }}">قبلی</a></li>
+    {% endif %}
+
+    {% if page_obj.number|add:'-4' > 1 %}
+    <li><a class="pagination-link" href="?page={{ page_obj.number|add:'-5' }}">&hellip;</a></li>
+    {% endif %}
+
+    {% for i in page_obj.paginator.page_range %}
+      {% if page_obj.number == i %}
+      <li><span class="pagination-link pagination-link--active" aria-current="page">{{ i }}</span></li>
+      {% elif i > page_obj.number|add:'-5' and i < page_obj.number|add:'5' %}
+      <li><a class="pagination-link" href="?page={{ i }}">{{ i }}</a></li>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.paginator.num_pages > page_obj.number|add:'4' %}
+    <li><a class="pagination-link" href="?page={{ page_obj.number|add:'5' }}">&hellip;</a></li>
+    {% endif %}
+
+    {% if page_obj.has_next %}
+    <li><a class="pagination-link" href="?page={{ page_obj.next_page_number }}">بعدی</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
